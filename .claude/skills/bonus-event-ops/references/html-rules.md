@@ -246,6 +246,7 @@ Brian: 「racewin 跟 LH 都不用公告標題, 其他活動才需要」. Both g
 |---|---|
 | RACE_WIN (快贏) | none |
 | RANK_RECORD (龍虎榜 / LH) | none |
+| SIGNUP (註冊) | none — Brian confirmed, do not ask |
 | every `insertBonusEvent` type | yes — three languages |
 
 For the types that do need one, the EN title comes from the brief, normally on its own line near the end alongside `grandPrize` and the date range. If a brief for one of those types has no EN title, ask for it rather than inventing one from the HTML.

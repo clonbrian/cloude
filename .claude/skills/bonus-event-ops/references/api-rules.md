@@ -350,17 +350,25 @@ A total under 100 may be rejected outright, and if it isn't, payouts run below p
 
 The JDB VND case was the second: `7 / 20 / 20 / 30` was meant to be `7 / 10 / 20 / 30`, which brought the expected value from 8.78 to 7.98. Never pick for him — the two outcomes differ.
 
-## SIGNUP: bannerStartTime is startDate minus 2 days
+## SIGNUP: Brian supplies bannerStartTime; never compute it
 
-Every other type sets `bannerStartTime` equal to `startDate`. **SIGNUP is the exception** — Brian: 「signup 的活動, 設定的 Banner Start Time 需要在 start time 的前兩天」. The banner goes up two days early so the offer is visible before registration opens.
+**Superseded:** an earlier rule said `bannerStartTime = startDate - 2 days`. Brian now supplies the date himself — 「註冊活動之後我都會提供給你 banner 要在哪一天提前顯示, 對應到的參數是 banner start time 那個」. Use what he gives, at 12:00, and do not derive it.
 
-```
-bannerStartTime = startDate - 2 days
-```
+Example: `startDate` `2026-11-30 12` with 「這檔是 2026/11/27」 → `bannerStartTime` `2026-11-27 12`, which is three days early, not two. The gap varies by activity, which is why it cannot be computed.
 
-Example: `startDate` `2026-11-11 12` → `bannerStartTime` `2026-11-09 12`. The time stays 12:00; only the date shifts.
+If a SIGNUP brief has no banner date, ask for it — it is the one date that has no fallback. `drawFinishDate` is unaffected and stays `startDate - 1 day`.
 
-This does not change `drawFinishDate`, which stays at `startDate - 1 day` for SIGNUP as for everything else — so the two fields are two days and one day before the start respectively, and they are not the same value.
+## SIGNUP needs no announcement title — never ask
+
+Brian: 「暫時不需要公告, 之後如果我註冊如果漏給公告, 只要是註冊活動, 就不用再提醒了」. SIGNUP joins RACE_WIN and RANK_RECORD on the no-title list. Do not flag a missing EN title for a signup activity.
+
+## The date line decides the day count — the 張數 lines may be stale
+
+For any activity, **derive the day count from `startDate`~`endDate` only**: 「以後也是依照 2026/11/30 12:00pm~2026/12/13 12:00pm 這個時間去判斷到底要幾天, 下面有可能會錯」.
+
+The per-prize 總量 figures and any 「N日共X張」 headline are carried over from the previous run of the same activity and routinely describe a different length. Recompute every total as `daily × actual days` and say what the old numbers implied.
+
+Seen twice on SIGNUP: a 16-day activity whose totals were on 14 and 15 days, then a 13-day activity whose totals were all on 16.
 
 ## REBATE: recompute the copy's worked example
 

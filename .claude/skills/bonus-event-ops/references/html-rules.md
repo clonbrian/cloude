@@ -236,9 +236,9 @@ Brian: 「以後你給的公告標題要給我語系代碼」. Present the set a
 
 `my` is Burmese. Do not confuse it with `ms` (Malay) or `mr` (Marathi) — and note that the MYR market takes `my`, because its players are Burmese even though the currency is the ringgit.
 
-## RACE_WIN and RANK_RECORD get NO announcement title
+## Four types get NO announcement title
 
-Brian: 「racewin 跟 LH 都不用公告標題, 其他活動才需要」. Both go through `insertRankRecordSetting`, and neither is announced — so produce no title set for them at all.
+RACE_WIN and RANK_RECORD go through `insertRankRecordSetting` and are not announced — Brian: 「racewin 跟 LH 都不用公告標題, 其他活動才需要」. SIGNUP and INSTANT_CHALLENGE were added later, each after Brian confirmed he never supplies one. Produce no title set for any of the four, and never flag a missing one.
 
 **Never mine `tipText` for an EN title.** Its `<li class="tit">` line (`JILI RACE WINNER`, `BNG Single Win Tournament`) is the heading shown inside the activity page, not an announcement name. Treating it as one produced a three-language set for a RACE_WIN that needed none.
 
@@ -247,6 +247,7 @@ Brian: 「racewin 跟 LH 都不用公告標題, 其他活動才需要」. Both g
 | RACE_WIN (快贏) | none |
 | RANK_RECORD (龍虎榜 / LH) | none |
 | SIGNUP (註冊) | none — Brian confirmed, do not ask |
+| INSTANT_CHALLENGE (即時挑戰) | none — Brian confirmed, do not ask |
 | every `insertBonusEvent` type | yes — three languages |
 
 For the types that do need one, the EN title comes from the brief, normally on its own line near the end alongside `grandPrize` and the date range. If a brief for one of those types has no EN title, ask for it rather than inventing one from the HTML.

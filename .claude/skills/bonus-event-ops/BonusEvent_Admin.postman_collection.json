@@ -4007,7 +4007,7 @@
           "formdata": [
             {
               "key": "prizeDisplayOrder",
-              "value": "20,40,120,250",
+              "value": "",
               "type": "text"
             },
             {
@@ -4022,7 +4022,7 @@
             },
             {
               "key": "presentType",
-              "value": "SIGNUP",
+              "value": "INSTANT_CHALLENGE",
               "type": "text"
             },
             {
@@ -4032,32 +4032,32 @@
             },
             {
               "key": "bonusId",
-              "value": "F1PHPSIG11301212",
+              "value": "JILIMMKIC12011229",
               "type": "text"
             },
             {
               "key": "startDate",
-              "value": "2026-11-30 12",
+              "value": "2026-12-01 12",
               "type": "text"
             },
             {
               "key": "endDate",
-              "value": "2026-12-13 12",
+              "value": "2026-12-30 12",
               "type": "text"
             },
             {
               "key": "bannerStartTime",
-              "value": "2026-11-27 12",
+              "value": "2026-12-01 12",
               "type": "text"
             },
             {
               "key": "drawFinishDate",
-              "value": "2026-11-29 12",
+              "value": "2026-11-30 12",
               "type": "text"
             },
             {
               "key": "redeemDeadlineDate",
-              "value": "2026-12-14 12",
+              "value": "2026-12-31 00",
               "type": "text"
             },
             {
@@ -4072,7 +4072,7 @@
             },
             {
               "key": "platform",
-              "value": "F1",
+              "value": "JILI",
               "type": "text"
             },
             {
@@ -4082,12 +4082,12 @@
             },
             {
               "key": "currency",
-              "value": "PHP",
+              "value": "MMK",
               "type": "text"
             },
             {
               "key": "walletCurrency",
-              "value": "PHP",
+              "value": "MMK",
               "type": "text"
             },
             {
@@ -4102,12 +4102,12 @@
             },
             {
               "key": "updateTime",
-              "value": "2026-11-23 13:01:21.993",
+              "value": "2026-11-27 17:12:36.216",
               "type": "text"
             },
             {
               "key": "createTime",
-              "value": "2026-11-23 13:01:21.993",
+              "value": "2026-11-27 17:12:36.216",
               "type": "text"
             },
             {
@@ -4122,7 +4122,7 @@
             },
             {
               "key": "grandPrize",
-              "value": "50000000",
+              "value": "1",
               "type": "text"
             },
             {
@@ -4137,7 +4137,7 @@
             },
             {
               "key": "maxTicketPerPlayer",
-              "value": "2",
+              "value": "0",
               "type": "text"
             },
             {
@@ -4147,7 +4147,7 @@
             },
             {
               "key": "presentPrizeNum",
-              "value": "1",
+              "value": "0",
               "type": "text"
             },
             {
@@ -4182,7 +4182,7 @@
             },
             {
               "key": "challengeExpireHours",
-              "value": "24",
+              "value": "12",
               "type": "text"
             },
             {
@@ -4197,12 +4197,12 @@
             },
             {
               "key": "requiredGames",
-              "value": "{\"F1\":[]}",
+              "value": "{\"JILI\":[]}",
               "type": "text"
             },
             {
               "key": "challengeGames",
-              "value": "{\"F1\":[\"847\",\"934\",\"929\"]}",
+              "value": "{\"JILI\":[\"289\",\"464\",\"32\",\"720\",\"736\",\"47\",\"259\",\"460\"]}",
               "type": "text"
             },
             {
@@ -4217,7 +4217,7 @@
             },
             {
               "key": "prizeDistribution",
-              "value": "{\"probability\":{\"20\":29,\"40\":29,\"120\":21,\"250\":21},\"adjust\":{\"min\":-50,\"max\":50},\"prizes\":{\"20\":91000,\"40\":91000,\"120\":65000,\"250\":65000}}",
+              "value": "{\"challengePrize\":5000,\"maxChallengePrizeInOneDay\":20000,\"challengingGameCount\":3,\"maxTicketCountInOneDay\":2,\"calculatedGameType\":\"FH,SLOT,ARCADE\",\"prizes\":{},\"winlossCalculatedRate\":0.15,\"calculatedPlatform\":\"JILI\",\"turnoverCalculatedRate\":0.001}",
               "type": "text"
             },
             {
@@ -4262,12 +4262,12 @@
             },
             {
               "key": "footerHtml",
-              "value": "<!-- Footer Html SingUp Bonus-->\r\n<div class=\"ticket-box\">\r\n    <ul class=\"list-dot\">\r\n        <li><span style=\"color:#FFD700;\"><strong>Congrats. You get 2 free signup bonus tickets!</strong></span></li>\r\n        <li><span style=\"color:#FAFAFA;\">Click bonus icon to redeem tickets.</span></li>\r\n        <li><span style=\"color:#FFD700;\"><strong>Bonus Claim:</strong></span><br>\r\n        <span style=\"color:#FAFAFA;\">Pick up bonus and start challenge mode, bet on 3 challenge games with 20X turnover for bonus.</span></li>\r\n        <li><span style=\"color:#FFD700;\"><strong>Bonus Cancelled:</strong></span> <span style=\"color:#FAFAFA;\">Challenge mode would be expired in 24 hours or at event close.</span></li>\r\n        <li><span style=\"color:#FAFAFA;\">All tickets must redeem and finish challenge by 14/12/2026, 12:00 PM.</span></li>\r\n        <li><span style=\"color:#FAFAFA;\">The company has the right to revoke, cancel or suspend the promotion at any time.</span></li>\r\n    </ul>\r\n</div>",
+              "value": "<!-- Info Html -->",
               "type": "text"
             },
             {
               "key": "infoHtml",
-              "value": "<!-- Info Html -->",
+              "value": "<!-- Info Html --> <div class=\"ticket-box\"> <ul class=\"list-dot\"> <li>စနစ်မှ နေ့စဉ် အမြန်စိန်ခေါ်မှု တက်ကတ်များ ထုတ်ပေးပါသည်။</li> <li>စိန်ခေါ်မှုကို စတင်ပြီး စိန်ခေါ်မှု ဂိမ်း 3 မျိုးတွင် 20X လောင်းကြေးပမာဏ ဖြင့် လောင်းကစားပါ။ (ဘောနပ်စ် = လောင်းကြေးပမာဏ ÷ 20)</li> <li>ကစားသမားသည် လက်ရှိတက်ကတ်ကို စွန့်လွှတ်ပြီး နောက်တစ်စောင်ကို စတင်နိုင်သည်။</li> <li>တက်ကတ်တစ်စောင်စီတွင် မတူညီသော ဂိမ်းများဖြင့် စိန်ခေါ်နိုင်သည်။</li> <li>တက်ကတ်အသစ်များကို နေ့စဉ် 10:30 AM တွင် ထုတ်ပေးမည်ဖြစ်ပြီး ဆုလာဘ်ရယူရန် စိန်ခေါ်မှုကို နှိပ်ပြီးနောက် 12 နာရီအတွင်း ပြီးစီးရပါမည်။</li> <li>တက်ကတ်အားလုံးသည် 30-12-2026 10:30 PM မတိုင်မီ စိန်ခေါ်မှုကို ပြီးစီးရပါမည်။</li> <li>MPS VIP Points ကို စိန်ခေါ်မှု လောင်းကြေးပမာဏ အပေါ်အခြေခံ၍ တွက်ချက်ပါသည် (MPS VIP Points = လောင်းကြေးပမာဏ ÷ 100)။</li> <li>1 MPS VIP Point သည် K 1 နှင့် မညီမျှပါ။</li> <li>ကစားသမားသည် MPS VIP Points အရေအတွက်ကို မီနူး / အဖွဲ့ဝင်အချက်အလက် တွင် စစ်ဆေးနိုင်သည်။</li> <li>ကုမ္ပဏီသည် ပရိုမိုးရှင်း ကို အချိန်မရွေး ပြင်ဆင်ခြင်း၊ ယာယီရပ်ဆိုင်းခြင်း သို့မဟုတ် ပယ်ဖျက်ခြင်း ပြုလုပ်ရန် အခွင့်အရေးရှိသည်။</li> <li>EX: ပထမတက်ကတ် စိန်ခေါ်မှုကို စတင်ပြီးနောက် လောင်းကြေးပမာဏ K 100,000 လောင်းပါက K 5,000 ဘောနပ်စ် (100,000 ÷ 20) နှင့် 1,000 MPS VIP Points (100,000 ÷ 100) ရရှိမည်ဖြစ်သည်။ စိန်ခေါ်မှု ပြီးဆုံးသည့်အခါ စနစ်မှ ဘောနပ်စ် ကို ချက်ချင်း ထုတ်ပေးမည်ဖြစ်သည်။ ကစားသမားသည် ပထမတက်ကတ် စိန်ခေါ်မှုကို စွန့်လွှတ်ပြီး နောက်တက်ကတ် စိန်ခေါ်မှုကို စတင်နိုင်သည်။</li> </ul> </div>",
               "type": "text"
             },
             {

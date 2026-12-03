@@ -207,18 +207,23 @@ An earlier version of this file claimed numbers always stay in Arabic numerals. 
 
 Dates and money amounts stay in Arabic numerals in every type — only counts follow the table above. Native numerals are a **style** choice, not a comprehension one — Bengali and Burmese readers read Arabic numerals fluently, so this never justifies stopping to ask. Match the approved copy for the type when one exists (it keeps new activities consistent with the ones already live), and when none exists pick either and say which you used. When building a type with no approved copy on file, say which convention you used so Brian can correct it.
 
-## ICF: one fixed game, so drop the count and the name list
+## One game whose name IS the platform — drop the count and the name list
 
-ICF always runs on a single game whose ID is `1` — Brian: 「ICF的遊戲固定為"1" 不會有其他的」 — and that game's display name is also `ICF`.
+Some providers run a single game that carries the platform's own name. The usual sentence ("Only N <provider> games are included in the daily missions: <names>") then doubles the word up — *Only 1 ICF game ... : ICF* — so for these, drop both the count and the list.
 
-The usual sentence ("Only N <provider> games are included in the daily missions: <names>") doubles the word up: *Only 1 ICF game ... : ICF*. For ICF, drop both the count and the list:
+| Provider | Game ID | `challengeGames` |
+|---|---|---|
+| ICF | `1` — Brian: 「ICF的遊戲固定為"1" 不會有其他的」 | `{"ICF":["1"]}` |
+| SVCASINO | `SVCASINO` — brief writes it as `SVCASINO(SVCASINO)` | `{"SVCASINO":["SVCASINO"]}` |
 
 | Language | Line |
 |---|---|
-| EN | `Only the ICF game is included in the daily missions.` |
-| VI | `Chỉ trò chơi ICF được bao gồm trong nhiệm vụ hàng ngày.` |
+| EN | `Only the {PROVIDER} game is included in the daily missions.` |
+| VI | `Chỉ trò chơi {PROVIDER} được bao gồm trong nhiệm vụ hàng ngày.` |
 
-The `("GO")` pointer stays. `challengeGames` is always `{"ICF":["1"]}`, so never ask for an ICF game list again.
+The `("GO")` pointer stays. Never ask for a game list for either provider again.
+
+**The parenthesised value after a game name is the ID verbatim** (activity-codes.md says the same). `ICF (1)` → `"1"`; `SVCASINO(SVCASINO)` → `"SVCASINO"`. When the brief supplies it that way there is nothing to confirm — the ICF episode (where `[""]` was filled instead of the real ID) was a case of the brief *not* carrying the parenthesised form, not a reason to re-ask when it does.
 
 ## Label every announcement title with its language code
 
@@ -270,7 +275,7 @@ Treat all three lines as given data. **Cross-check the date range** against the 
 For every activity, produce three title variants:
 1. **EN** — as given by the user, or a reasonable inference from the activity name if not given (flag that it's an inference)
 2. **Simplified Chinese**
-3. **Market language** — PHP→TL (Tagalog), VND→VI, MMK→MY (Burmese, ISO code "my"), BDT→BN (Bengali), CAD(Quebec)→FR, MYR→**ms** (Malay — use the ISO 639-1 code `ms`, NOT "BM" or "MS" as a display label). If a currency has no third-language mapping (e.g. USD), skip the third title.
+3. **Market language** — PHP→`tl` (Tagalog), VND→`vi`, MMK→`my` (Burmese), MYR→`my` (Burmese — **not** Malay; see "MYR is a Burmese-speaking market" above, which supersedes the earlier `ms` instruction), BDT→`bn` (Bengali), CAD/USD→English only, no third title. If a currency has no third-language mapping, skip the third title.
 
 ⚠️ **"MY" is ambiguous as a market-code prefix**: it can mean Myanmar (currency MMK) or Malaysia (currency MYR). Never assume — check the promo copy/currency symbol used in the brief (RM = Malaysian Ringgit → MYR; K = Kyat → MMK) or ask the user to confirm before generating anything currency-dependent.
 

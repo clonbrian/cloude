@@ -120,6 +120,22 @@ Vietnamese is Latin-script with Arabic numerals, so the per-type native-numeral 
 
 **VND amounts never appear in a Daily Mission body** — the ladder renders from `dailyMissionSetting`, so the 1:1000 `K` suffix rule doesn't come up here. It still applies to any VND type whose copy does state amounts.
 
+Built and reused for the ICF and SVCASINO VND builds (`ICFVNDDM12070103` / `SVVNDDM12070103`, 28 days). Both providers run a single game named after the platform, so the game line drops the count and the name list per `html-rules.md`:
+
+```
+<!-- Footer Html with challenge-VN-->
+<div class="ticket-box">
+<ul class="list-dot">
+    <li>28 nhiệm vụ hàng ngày, mỗi ngày một nhiệm vụ.</li>
+    <li>Hoàn thành nhiệm vụ hàng ngày để nhận thưởng ngay lập tức.</li>
+    <li>Chỉ trò chơi SVCASINO được bao gồm trong nhiệm vụ hàng ngày.
+        (Nhấp vào "GO" để vào danh sách trò chơi sự kiện)
+    </li>
+    <li>Công ty có quyền sửa đổi, tạm ngừng hoặc hủy bỏ chương trình khuyến mãi bất cứ lúc nào.</li>
+</ul>
+</div>
+```
+
 ### A title line is NOT truncated body copy — never ask for "the rest"
 
 When Brian sends a localized line like `JILI အမြန်စိန်ခေါ်မှု` under a heading such as 「提供緬甸文文案如下」, that line **is** the whole thing he's supplying: the activity title. It is not the first line of a paste that got cut off. Generate the body from the skeleton in this file and move on.

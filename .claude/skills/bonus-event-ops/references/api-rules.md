@@ -398,16 +398,23 @@ When the re-send carries something genuinely new — an EN title that was missin
 
 Rebuilding wastes his time twice: he downloads a file he already has, and he has to work out whether anything changed.
 
-## Two slots: Latest Activity and Latest Activity 2
+## Numbered slots: Latest Activity, Latest Activity 2, Latest Activity 3, ...
 
-Brian's workflow, confirmed:
+Brian's workflow, confirmed. One slot per activity to submit, in brief order:
 
 | Activities in the brief | Where they go |
 |---|---|
-| one | `Latest Activity` only — and **clear `Latest Activity 2`**, so no stale request is left sitting there to be fired by accident |
-| two | first into `Latest Activity`, second into `Latest Activity 2` |
+| one | `Latest Activity` only |
+| two | `Latest Activity`, `Latest Activity 2` |
+| three | `Latest Activity`, `Latest Activity 2`, `Latest Activity 3` |
 
-Two activities in one brief always share the same date range. Never write into a named permanent template (`Daily Mission (with Challenge)` and the rest stay as reference).
+**Always clear every slot the brief does not fill**, so no stale request is left sitting there to be fired by accident.
+
+**Add a slot when the brief needs one** — Brian asks for it in his own shorthand (「你幫我弄在 last 1 跟 2 &3」). Clone an existing slot item, blank every value, name it `Latest Activity N`, and insert it directly after `Latest Activity N-1`. Do not ask first; do not reuse a named template.
+
+A brief's activities normally share one date range, but not always — the 2026/12 batch paired a 12-day PHP treasure pick with two 28-day VND daily missions in one message. Read each activity's dates from its own block.
+
+Never write into a named permanent template (`Daily Mission (with Challenge)` and the rest stay as reference).
 
 ## Numbers in parentheses in a brief are Brian's own records — never ask
 

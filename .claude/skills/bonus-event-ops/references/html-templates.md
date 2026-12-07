@@ -312,6 +312,14 @@ Two sub-variants for the "Bonus Claim" line, depending on whether the source typ
 
 `{ALL_GAMES_OR_GAME_COUNT}` — use "all {PROVIDER} games" if the brief says all of a provider's games qualify, otherwise "{N} bonus games" with the actual count.
 
+| Language | all of a provider's games | a fixed count |
+|---|---|---|
+| EN | `all {PROVIDER} games` | `{N} bonus games` |
+| VI | `tất cả trò chơi {PROVIDER}` | `{N} trò chơi thưởng` |
+| Burmese | `<PROVIDER> ဂိမ်းအားလုံး` | `ဘောနပ်စ်ဂိမ်း N ခု` |
+
+The Vietnamese fixed-count form was first written for the JILI `JILIVND3AR12140103` build (4 games); the all-games form is from the stored `SVVND3AR07150730` record. Both slot into `Cược … để nhận vé theo cấp.` and into the VIP-point line unchanged.
+
 ### Approved Burmese (MMK) copy — use verbatim, do not re-translate
 Brian-supplied. Substitute only the game-scope phrase and any counts; leave every other word alone.
 

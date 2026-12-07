@@ -462,6 +462,8 @@ Applies to every type that carries `ticketExpireDays`.
 
 Stored 3TP templates predate this field and do not carry it — their absence is not evidence against it.
 
+**AUTO_REDEEM (`3AR`) does NOT carry it.** There is nothing to redeem — the bonus is credited automatically the moment the turnover threshold is hit — so `prizeDistribution` holds only `mega`/`mini`/`major` with no `instantPaySetting` key, and the copy gets neither the ticket-expiry sentence nor the "cleared if unclaimed" line. The stored VND record `SVVND3AR07150730` confirms this. The rule above is for the treasure-pick side of the 3-tier family (`3TP`), where the player clicks a box.
+
 ## 寶箱只有兩種:一般寶箱與三級寶箱
 
 Brian: 「就只有三級寶箱 & 一般寶箱」。Everything else is a flag on one of those two, not a separate activity:
@@ -491,7 +493,13 @@ Verified against production record `YBPHPRM08180827` (YB / PHP, 10 days, now sto
 | `issueType` | `1` |
 | `prizeDisplayOrder` | comma-separated amounts including the 0% one |
 
-`prizes` values are the whole-run totals (700/day × 10 days = 7000), the same convention as Roulette and Raffle.
+`prizes` values are the whole-run totals (700/day × 10 days = 7000), the same convention as Roulette and Raffle. A brief that lists both — `400張(3200張)` — gives the daily count first and the total in parentheses; post the **total**, and check it equals daily × days before doing so.
+
+### Equal probability with unequal stock — flag once, then build as given
+
+In the stored record, prizes sharing a probability share a stock (18.4% → 7000 each). A brief can still break that: the Hacksaw `HSPHPRM12121219` build had `24` and `32` both at 13% but 260 vs 60 tickets a day, so the 32 bucket empties roughly four times sooner.
+
+It is not an arithmetic error — `prizes` is a cap and `probability` is the draw weight, and both the 100% sum and the stated 每張價值 still came out exact. Say it in one line and build Brian's numbers. Do **not** "fix" the stock to match the probabilities: the daily total (2,000) was deliberate, and rebalancing would change his cost plan.
 
 HTML is the Treasure-Pick-single-tier family: day list plus an `EX:` block in `hintHtml`, gold `<strong>` highlights in `footerHtml`, four system spans in `infoHtml`.
 
@@ -544,7 +552,11 @@ Brian expects `tipText` to be verified against the settings, not just transcribe
 | 6 | **Board period** | the copy's wording matches `rankType`. `Daily Reward` / `Single Win` belongs to a daily board; `Weekly Reward` / `Weekly Total Win` to a weekly one. A daily board whose copy says Weekly — or the reverse — is a real error, not a wording nit |
 | 7 | **Game scope** | `(Any games)` vs `(Slot Games)` matches `allowGameType` — `SLOT` alone should not read "Any games" |
 
-Errors caught by these in practice: a 4-prize board whose copy said `List 5`, prize amounts shifted by one rank, a start date written as August for a September activity, a start date missing its year while the end date had one.
+Errors caught by these in practice: a 4-prize board whose copy said `List 5`, prize amounts shifted by one rank, a start date written as August for a September activity, a start date missing its year while the end date had one. The JILI `PHLH2` brief (2026/12) tripped checks 1 and 3 at once — copy said `2nd Prize 100,000` against `rewardSetting` 120,000, and `23rd December` against an end of 12/24. Brian chose the settings both times, so the copy was corrected.
+
+**Check 3's end date is `startTime + rankDays` — the actual end, not end − 1.** Unlike `bonusId`, which uses end − 1, the copy states the real closing timestamp: the stored BNG record runs 08-12 + 14 days and its copy reads `26th August 2026 12:00 pm.`. Year on the end date only, matching that record.
+
+When a cross-check fails, ask with a selection menu rather than picking a side — Brian prefers choosing, and the answer is usually "the settings are right, fix the copy", but not always.
 
 The hidden `<!--將會隱藏 ... 將會隱藏-->` weekly block is boilerplate carried in every brief — it is commented out, so its figures need no check.
 

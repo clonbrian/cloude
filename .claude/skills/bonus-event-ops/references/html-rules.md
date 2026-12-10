@@ -255,11 +255,13 @@ RACE_WIN and RANK_RECORD go through `insertRankRecordSetting` and are not announ
 | INSTANT_CHALLENGE (即時挑戰) | none — Brian confirmed, do not ask |
 | every `insertBonusEvent` type | yes — three languages |
 
-For the types that do need one, the EN title comes from the brief, normally on its own line near the end alongside `grandPrize` and the date range. If a brief for one of those types has no EN title, ask for it rather than inventing one from the HTML.
+For the types that do need one, the EN title comes from the brief, normally on its own line near the end alongside `grandPrize` and the date range.
+
+**No EN title in the brief → produce no title set at all, and do not ask.** Brian: 「之後如果我沒給標題, 你就不給我公告的各語系標題了」 (2026-12-10). This supersedes the earlier instruction to ask for a missing title, and it applies to every type, including the ones in the table above that normally get three languages. A tagline is not a title: `Enjoy a thrilling 0.2% rebate on JILI games!` sits where a title would and is banner copy, so the JILI `JILIPHPRB12121227` rebate shipped with no titles. Never infer one from the activity name, the HTML or `tipText`.
 
 ## Deliver announcement titles unprompted (settled)
 
-**Every activity build includes the 3-language announcement titles in the reply — Brian does not have to ask.** He confirmed this: 「公告標題以後直接給吧」.
+**When the brief carries an EN title, the build includes the 3-language announcement titles in the reply — Brian does not have to ask.** He confirmed this: 「公告標題以後直接給吧」. When it does not, see the rule above: give none and say nothing.
 
 Recognising the input: a brief's **trailing block** carries the announcement material, separate from the settings above it. It typically looks like
 

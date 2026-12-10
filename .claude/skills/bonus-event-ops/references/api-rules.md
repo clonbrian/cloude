@@ -358,6 +358,32 @@ Example: `startDate` `2026-11-30 12` with 「這檔是 2026/11/27」 → `banner
 
 If a SIGNUP brief has no banner date, ask for it — it is the one date that has no fallback. `drawFinishDate` is unaffected and stays `startDate - 1 day`.
 
+Observed gaps so far: 3 days (`2026-11-30` start → `2026-11-27`), 3 days again (`2026-12-14` start → `2026-12-11`, `JILIPHPSI12140102`). Two data points, same gap — still not a formula. Ask every time, with the gaps above as menu options; a banner image URL in the brief is not a banner date.
+
+### SIGNUP — the rest of the field spec
+
+Verified against `W24JILIPHPSIGNUP` (the stored `Signup (with Challenge)` template) and rebuilt for `JILIPHPSI12140102`.
+
+| Field | Value |
+|---|---|
+| type code in `bonusId` | `SI` |
+| `maxTicketPerPlayer` | the 註冊即送 ticket count (3) — **not** a daily cap |
+| `presentPrizeNum` | `1` |
+| `turnoverPerPoint` | `0` — signup earns no VIP points, unlike every other type's `100` |
+| `minBonusToMultiply` | `0` |
+| `turnoverMultiplier` | the brief's 流水倍數 (22) |
+| `challengeExpireHours` | the brief's 挑戰最長時數 (24) |
+| `isAllowChallenge` / `isForcingChallenge` / `isChallengeFailNoBonus` | all `true` |
+| `requiredGames` | `{"<PLATFORM>":[]}` — empty array, like INSTANT_CHALLENGE |
+| `challengeGames` | the real challenge game list |
+| `prizeDistribution` | `{"probability":{...},"adjust":{...},"prizes":{...}}` — carries `adjust`, no tier keys |
+| `prizes` | daily ticket count × activity days (template: 7000 × 15 = 105000) |
+| `redeemDeadlineDate` | `endDate` + `challengeExpireHours` |
+| `signupBannerUrl` | the brief's banner URL — SIGNUP is the only type that fills this field |
+| `grandPrize` | the advertised headline figure (「廣告5000萬」→ `50000000`). The stored template's `1` is from an activity with no advertised amount, so it is not the convention. **Stated to Brian on the `JILIPHPSI12140102` build; not yet confirmed.** |
+
+`hintHtml` and `infoHtml` are the bare comment markers; all the copy lives in `footerHtml`.
+
 ## SIGNUP needs no announcement title — never ask
 
 Brian: 「暫時不需要公告, 之後如果我註冊如果漏給公告, 只要是註冊活動, 就不用再提醒了」. SIGNUP joins RACE_WIN and RANK_RECORD on the no-title list. Do not flag a missing EN title for a signup activity.
@@ -388,6 +414,10 @@ Fix by raising the example bet until the payout is the round number the copy wan
 
 `infoHtml` repeats the threshold (`Start to rebate R% after total bet>=₱N.`) — keep all three in step: `hintHtml`, `infoHtml`, and the field.
 
+**Paste Brian's `>=` raw; never escape it to `&gt;=`.** Both the stored record and every brief write the bare character, and the browsers that render these pages accept it. Escaping is the technically correct HTML but it makes the copy differ from what Brian handed over, which is the thing he proofreads against.
+
+A rebate brief carries one banner URL and no `_BG` variant, so it goes to `gameHallBannerUrl` and `backgroundUrl` stays empty — matching the stored record. `grandPrize` is `1` unless the brief advertises a headline figure.
+
 ## A repeated brief: say so, do not rebuild
 
 Brian sometimes re-sends a brief he has already had built, usually because he forgot it was done. **Tell him it is already built and stop** — 「之後如果有重複開到的, 你直接跟我說就好, 不要重新產一次」.
@@ -407,6 +437,7 @@ Brian's workflow, confirmed. One slot per activity to submit, in brief order:
 | one | `Latest Activity` only |
 | two | `Latest Activity`, `Latest Activity 2` |
 | three | `Latest Activity`, `Latest Activity 2`, `Latest Activity 3` |
+| four | add `Latest Activity 4`, and so on — four arrived on 2026-12-10 |
 
 **Always clear every slot the brief does not fill**, so no stale request is left sitting there to be fired by accident.
 

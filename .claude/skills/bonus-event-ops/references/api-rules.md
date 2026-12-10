@@ -379,7 +379,8 @@ Verified against `W24JILIPHPSIGNUP` (the stored `Signup (with Challenge)` templa
 | `prizeDistribution` | `{"probability":{...},"adjust":{...},"prizes":{...}}` — carries `adjust`, no tier keys |
 | `prizes` | daily ticket count × activity days (template: 7000 × 15 = 105000) |
 | `redeemDeadlineDate` | `endDate` + `challengeExpireHours` |
-| `signupBannerUrl` | the brief's banner URL — SIGNUP is the only type that fills this field |
+| `signupBannerUrl` | the brief's banner URL |
+| `gameHallBannerUrl` | **the same URL again** — Brian: 「註冊活動的 banner 跟 signup 的 img 都要幫我用同一張」 (2026-12-10). A signup brief supplies one image and both fields take it. The stored template's two different files (`…AU-4.webp` / `…AU-3.webp`) are the old way and are not the convention. `backgroundUrl` stays empty |
 | `grandPrize` | the advertised headline figure (「廣告5000萬」→ `50000000`). The stored template's `1` is from an activity with no advertised amount, so it is not the convention. **Stated to Brian on the `JILIPHPSI12140102` build; not yet confirmed.** |
 
 `hintHtml` and `infoHtml` are the bare comment markers; all the copy lives in `footerHtml`.
@@ -417,6 +418,16 @@ Fix by raising the example bet until the payout is the round number the copy wan
 **Paste Brian's `>=` raw; never escape it to `&gt;=`.** Both the stored record and every brief write the bare character, and the browsers that render these pages accept it. Escaping is the technically correct HTML but it makes the copy differ from what Brian handed over, which is the thing he proofreads against.
 
 A rebate brief carries one banner URL and no `_BG` variant, so it goes to `gameHallBannerUrl` and `backgroundUrl` stays empty — matching the stored record. `grandPrize` is `1` unless the brief advertises a headline figure.
+
+## Two same-date 簽到 activities share one banner — fill it on only one
+
+Brian (2026-12-10): 「之後假如我給你兩檔同日期的簽到活動, banner img 取隨便一個放就好, 因為我只要有一檔顯示就好, 不然會顯示兩檔一樣的 banner」.
+
+A brief that pairs two DAILY_MISSION activities over the same date range normally carries one banner image for the pair (the filename often names both providers, e.g. `11581JDBKMMYDM1DA.webp` — ignore the filename either way, per the banner rule). Putting it on both makes the player see the same banner twice in the activity list.
+
+So: **put the URL on one of the two and leave the other's `gameHallBannerUrl` empty.** Which one does not matter — default to the first activity in the brief so it is predictable, and say in one line which one got it.
+
+This is recorded as Brian stated it: two 簽到 activities, same dates. The duplicate-display mechanism would apply to any same-banner pair, but do not extend the rule to other types without asking — over-generalising a confirmed rule has gone wrong before (see the RAFFLE / RAFFLE_MULTI 0% entry).
 
 ## A repeated brief: say so, do not rebuild
 

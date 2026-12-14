@@ -179,7 +179,7 @@ Endpoint `insertRankRecordSetting`, `application/x-www-form-urlencoded`. No `bon
 ## Fields that are always fixed / always empty for RACE_WIN
 | Field | Value | Evidence |
 |---|---|---|
-| `allowGameType` | **EMPTY** | 109/114 null. The race is already pinned to one `gameId` inside `rewardSetting`, so the game-type filter is redundant. Do NOT fill in `SLOT,ARCADE` — that value belongs to RANK_RECORD, and the 2 RACE_WIN records carrying it are outliers |
+| `allowGameType` | **EMPTY** | 109/114 null. The race is already pinned to one `gameId` inside `rewardSetting`, so the game-type filter is redundant. Do NOT fill in `SLOT,ARCADE` — that value belongs to RANK_RECORD, and the 2 RACE_WIN records carrying it are outliers. ⚠️ **The stored `Race Win (快贏) - Insert` template is one of those outliers**: it carries `SLOT,ARCADE` and `displayOrder: 1`. Copying the template wholesale reintroduces both errors — it happened on the `202612-PH-RACE3` build and was caught only by re-reading this table. Build RACE_WIN from this spec, then use the template for structure (headers, URL, field order) only |
 | `weeklyOrderType` | `0` | 113/114, and confirmed by Brian after he corrected a record submitted with 1. Non-zero values are a RANK_RECORD concept (leaderboard sort), meaningless for a race |
 | `monthlyOrderType` | `0` | 114/114 |
 | `rankType` | `0` | 112/114 |
@@ -189,7 +189,15 @@ Endpoint `insertRankRecordSetting`, `application/x-www-form-urlencoded`. No `bon
 | `syncUserIds` | empty | 87/114 empty; only fill when the brief explicitly names a house/agent code |
 
 ### displayOrder mirrors the internal LH number
-Brian's internal label carries it: `202608-LH4` → `displayOrder: 4`, `PHLH1` → `displayOrder: 1`. Take the digit from the label rather than asking.
+Brian's internal label carries it: `202608-LH4` → `displayOrder: 4`, `PHLH1` → `displayOrder: 1`, `202612-PH-RACE3` → `displayOrder: 3`. Take the digit from the label rather than asking — including when the label puts a market code in the middle (`PH-RACE3`).
+
+## Cross-check the stated cost against rewardSetting
+
+A RACE_WIN brief often carries a cost line (`c: 380,000`). It must equal `Σ (name × quotas)` across the tiers. `202612-PH-RACE3`: 80,000×1 + 15,000×10 + 5,000×30 = 380,000 ✓. A mismatch means a 次數 or a payout was mistyped — report it before building.
+
+Also check each `tipText` line against its tier: the stated win threshold must equal `target` and the stated payout must equal `name`.
+
+**Unit notation in `tipText` is Brian's, not yours.** He mixes 萬 shorthand into English copy — `202612-PH-RACE3` reads `The 1st 120W winner ...` alongside `500K` and `250K`, where the stored `JILI RACE WINNER` block uses `2M / 600K / 300K` throughout. `120W` = 1,200,000 and matches its `target`, so it is not an arithmetic error. Point out the inconsistency in one line and ship his wording; change it only if he says so.
 
 ## rewardSetting shape
 ```json
@@ -206,7 +214,7 @@ Brian's internal label carries it: `202608-LH4` → `displayOrder: 4`, `PHLH1` �
   | Platform | gameIds seen |
   |---|---|
   | JILI | 49, 103, 109, 145, 223, 238, 240, 259, 523, 696, 720 |
-  | JDB | 14065, 14093, 14098 (Fruity Bonanza Combo), 14100, 14104 |
+  | JDB | 14065, 14093, 14098 (Fruity Bonanza Combo), 14100, 14104, 14116 (Pinata BON) |
   | YB | 1048, 1051, 1068 (Calavera Fiesta) |
   | POCKET (PG) | 108, 135, 1473388, 1492288 |
   | FACHAI | 22043, 22056, 22069, 22071 |
@@ -713,7 +721,15 @@ Note `rankType` is a RANK_RECORD concept. RACE_WIN rows also carry `rankType: 0`
 - `beforeStartDisplayTime` / `afterStartDisplayTime` — `0` for RANK_RECORD (RACE_WIN uses 12)
 
 ### displayOrder mirrors the internal LH number
-Brian's internal label carries it: `202608-LH4` → `displayOrder: 4`, `PHLH1` → `displayOrder: 1`. Take the digit from the label rather than asking.
+Brian's internal label carries it: `202608-LH4` → `displayOrder: 4`, `PHLH1` → `displayOrder: 1`, `202612-PH-RACE3` → `displayOrder: 3`. Take the digit from the label rather than asking — including when the label puts a market code in the middle (`PH-RACE3`).
+
+## Cross-check the stated cost against rewardSetting
+
+A RACE_WIN brief often carries a cost line (`c: 380,000`). It must equal `Σ (name × quotas)` across the tiers. `202612-PH-RACE3`: 80,000×1 + 15,000×10 + 5,000×30 = 380,000 ✓. A mismatch means a 次數 or a payout was mistyped — report it before building.
+
+Also check each `tipText` line against its tier: the stated win threshold must equal `target` and the stated payout must equal `name`.
+
+**Unit notation in `tipText` is Brian's, not yours.** He mixes 萬 shorthand into English copy — `202612-PH-RACE3` reads `The 1st 120W winner ...` alongside `500K` and `250K`, where the stored `JILI RACE WINNER` block uses `2M / 600K / 300K` throughout. `120W` = 1,200,000 and matches its `target`, so it is not an arithmetic error. Point out the inconsistency in one line and ship his wording; change it only if he says so.
 
 ## rewardSetting shape
 

@@ -422,6 +422,52 @@ Three values in that stored item (`PGPHPIC07080729`) are stale and must not be c
 
 ---
 
+### Burmese (MMK) copy — Treasure Pick single-tier — Claude-composed from approved vocabulary, not yet approved
+
+Built for `BNGMMKTP12160103`. The approved Burmese block above covers the 3-tier type only; this reuses its vocabulary (`ဆုကြေး` for prize money, `တိကက်` for ticket everywhere, `ပြည့်တိုင်း` for per-unit accrual, "Menu / Member Info" left in English, the same closing sentence) on the single-tier skeleton. Counts are Burmese numerals; **dates and money stay in Western digits** — the long Burmese date form belongs only to an overall period line, never to repeated rows.
+
+```html
+<!-- Footer Html 即時版-->
+<div class="ticket-box">
+    <ul class="list-dot">
+        <li>ဘောနပ်စ်ဂိမ်း ၈ ခုတွင် လောင်းကြေး <span style="color:#FFD700;"><strong>K 300,000</strong></span> ပြည့်တိုင်း တိကက် <span style="color:#FFD700;"><strong>၁</strong></span> ခု ရရှိမည်။</li>
+        <li>ကစားသမားတစ်ဦးလျှင် တစ်ရက်ကို တိကက် အများဆုံး <span style="color:#FFD700;"><strong>၁၀၀</strong></span> ခု ရရှိနိုင်သည်။</li>
+        <li><span style="color:#FFD700;"><strong>ဆုကြေးရယူခြင်း</strong></span>: တိကက် ၁ ခု အသုံးပြု၍ ကျပန်းဆုကြေးကို ချက်ချင်း ရယူပါ။</li>
+        <li>တိကက်အားလုံးကို <span style="color:#FFD700;"><strong>05-01-2027, 10:30 AM</strong></span> မတိုင်မီ အသုံးပြုရမည်။</li>
+        <li>ဘောနပ်စ်ဂိမ်း ၈ ခုတွင် လောင်းကြေး K 100 ပြည့်တိုင်း MPS VIP Point 1 မှတ် ရရှိမည်။</li>
+        <li>MPS VIP Point 1 မှတ်သည် K 1 နှင့် မညီမျပါ။</li>
+        <li>ကစားသမားသည် MPS VIP Points အရေအတွက်ကို Menu / Member Info တွင် စစ်ဆေးနိုင်သည်။</li>
+        <li>EX: လောင်းကြေး K 300,000 ဆိုလျှင် တိကက် ၁ ခုနှင့် MPS VIP Point 3,000 မှတ် ရရှိမည်။</li>
+        <li>ကုမ္ပဏီသည် ပရိုမိုးရှင်းကို အချိန်မရွေး ပြင်ဆင်ခြင်း၊ ရပ်ဆိုင်းခြင်း သို့မဟုတ် ပယ်ဖျက်ခြင်း ပြုလုပ်ပိုင်ခွင့်ရှိသည်။</li>
+    </ul>
+</div>
+```
+
+### Vietnamese (VND) copy — Treasure Pick single-tier — Claude-composed, not yet approved
+
+Built for `KMVNDTP12210109`, reusing the stored `SVVND3AR07150730` wording (`vé`, `Điểm VIP MPS`, `Menu / Thông tin thành viên`, the closing sentence) on the single-tier skeleton.
+
+```html
+<!-- Footer Html -VN-->
+<div class="ticket-box">
+    <ul class="list-dot">
+        <li>Cược 8 trò chơi thưởng đủ <span style="color:#FFD700;"><strong>₫ 1.999 K</strong></span> để nhận <span style="color:#FFD700;"><strong>1</strong></span> vé.</li>
+        <li>Mỗi người chơi tối đa <span style="color:#FFD700;"><strong>50</strong></span> vé mỗi ngày.</li>
+        <li><span style="color:#FFD700;"><strong>Nhận thưởng</strong></span>: đổi 1 vé để nhận thưởng ngẫu nhiên ngay lập tức!</li>
+        <li>Tất cả vé phải đổi trước <span style="color:#FFD700;"><strong>11-01-2027, 11:00 SA</strong></span></li>
+        <li>Cược 8 trò chơi thưởng đủ <span style="color:#FFD700;"><strong>₫ 100 K</strong></span> để nhận <span style="color:#FFD700;"><strong>1</strong></span> Điểm VIP MPS.</li>
+        <li>1 Điểm VIP MPS không tương đương với ₫ 1 (K).</li>
+        <li>Người chơi có thể kiểm tra số Điểm VIP MPS tại Menu / Thông tin thành viên.</li>
+        <li>EX: Cược 8 trò chơi thưởng đủ ₫ 1.999 K sẽ nhận 1 vé và 19 Điểm VIP MPS.</li>
+        <li>Công ty có quyền sửa đổi, tạm ngừng hoặc hủy bỏ khuyến mãi bất cứ lúc nào.</li>
+    </ul>
+</div>
+```
+
+**Open question — VND thousands separator.** `KMVNDTP12210109` is the first VND activity whose displayed figures pass 1,000, which `html-rules.md` flags as unverified. It shipped with the Vietnamese dot form, `₫ 1.999 K`, because Brian's own brief writes `10.000.000K`. Confirm with him and replace this note with the settled form.
+
+---
+
 ## Signup (with Challenge)
 ```html
 <!-- Footer Html SingUp Bonus-->

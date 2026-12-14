@@ -248,6 +248,7 @@ So for RAFFLE it is **the prize count, not the game count**. An earlier build se
 | RAFFLE | **8** — the poke-hole count, and the server **enforces** `presentPrizeNum == prize count`, so `prizeDistribution` must hold exactly 8 prizes | 8 prizes / 8 |
 | RAFFLE_MULTI | **24** — fixed board size, **independent of the prize count**. No server check | 9 prizes / 24 — production record `YBPHPRM08180827` |
 | TREASURE_PICK single-tier | **prize count** | 9 prizes / 6 games / 9 |
+| GOLDEN_EGG | **3** — the gold/silver/bronze eggs, **independent of the prize count** | 9 prizes / 8 games / 3 |
 | ROULETTE | **prize count** — a wheel's segments *are* its prizes, so 9 prizes means 9 segments | 8 / 8 / 8 |
 
 ### Zero-probability prizes: keep or drop depends on the type
@@ -258,7 +259,41 @@ Briefs routinely list a headline amount at `0張 / 0%` (e.g. `金額：100 0張 
 - **TREASURE_PICK single-tier — keep it.** Its template carries `777` at 0% inside the 9 prizes and `presentPrizeNum` counts it.
 - **ROULETTE — keep it.** The wheel segments are the prizes, so a 0% headline amount is a visible segment nobody lands on. 9 prizes means 9 segments.
 
-The distinction is what the number counts. RAFFLE has a **fixed board of 8** that the prize list must fit exactly, because the server checks it. RAFFLE_MULTI has a fixed board of 24 but **no check**, so its prize list is free. ROULETTE and TREASURE_PICK have a **variable board built from the prize list**. Never carry the rule from one group to the other — an earlier build dropped to the game count on a Roulette and set `presentPrizeNum` 8 against 9 prizes, which is wrong.
+The distinction is what the number counts.
+
+### 「單寶箱」 still means prize count, not 1
+
+Brian writes both 「三級單寶」 and 「單寶箱」, and they do not resolve the same way:
+
+| Brief wording | Type | presentPrizeNum |
+|---|---|---|
+| 三級單寶 / 三級寶箱 | TREASURE_PICK 3-tier | `1` — one box per tier |
+| 單寶箱 | TREASURE_PICK single-tier | **the prize count** (9 for `BNGMMKTP12160103`, 8 for `KMVNDTP12210109`) |
+
+Confirmed by Brian on 2026-12-14 when both readings were put to him. 「單」 in the single-tier name is not a box count — do not carry the 3-tier's `1` across.
+
+## Single-tier pool stock is not in the brief — ask, do not invent
+
+A TREASURE_PICK single-tier or GOLDEN_EGG brief gives the per-player daily cap (「每天50張」) and the turnover per ticket, but usually **not** the per-prize stock that `prizeDistribution.prizes` needs. The stored records carry real figures (`5400 / 4500 / 3600`, `2400 / 2000 / 1000`) that are authored separately and are **not** probability-proportional, so they cannot be derived.
+
+Brian's answer when asked (2026-12-14): 「我再補張數給你」. So:
+
+1. Build every other field.
+2. Write `prizes` with the amount keys and `0` values — a visible, fail-loud placeholder. Never guess a number, and never fill `2147483647`: unlimited is for the instant-pay types only.
+3. Put a warning on the Postman item itself — set `request.description` to `⚠️ prizes 尚未填入張數…` so it is visible in his UI, not only in chat.
+4. Say in the reply which slots are not submittable yet, and patch them when the counts arrive.
+
+## rankRewardSetting may be daily-only, and is not fixed at 10 values
+
+Both single-tier records carry `{"daily": "..."}` with no `weekly` key at all (`YBPHPTP07160724`, `BNGPHPGE07230731`). A brief that lists only 日勛章 is therefore complete — **do not ask for a weekly ladder.** Add `weekly` only when the brief gives one.
+
+The value count follows the brief, not a fixed 10: `4X*4, 9X*4, 21X*1` is 9 values (`400,400,400,400,900,900,900,900,2100`), and the stored records happen to carry 10. Ascending order still applies.
+
+## Cross-check the 結束(+1) line against the range end
+
+A brief's header reads `<start> ~ <end>(<N>日) <redeem> 結束(+N)`. The redeem date must equal the range end plus the stated offset — `+1` means one day later, 「同日結束」 means the same day. When it does not, one of the two is a typo and the day count usually says which.
+
+`BNGMMKTP12160103` arrived as `2026/12/16 12pm~2027/01/05 12pm(19日) 2027/01/05 12pm結束(+1)`: the range end and the redeem date were the same day despite `(+1)`. Reading it as 12/16–1/04 satisfies both 「19日」 and 「1/05 結束」; reading it as 12/16–1/05 satisfies only the range. Brian chose 12/16–1/04. Three other activities in the same brief were internally consistent, so check each header on its own rather than assuming the batch shares a mistake. RAFFLE has a **fixed board of 8** that the prize list must fit exactly, because the server checks it. RAFFLE_MULTI has a fixed board of 24 but **no check**, so its prize list is free. ROULETTE and TREASURE_PICK have a **variable board built from the prize list**. Never carry the rule from one group to the other — an earlier build dropped to the game count on a Roulette and set `presentPrizeNum` 8 against 9 prizes, which is wrong.
 
 Dropping a 0% entry never disturbs the probability sum, so re-check that it still totals 100 and move on. Remove the amount from `prizeDisplayOrder` too.
 | GOLDEN_EGG | `3` — neither prize (9) nor game (8) count; likely the egg count | 3 |

@@ -50,7 +50,7 @@ Some providers use a short form in the activity ID/display text but a different,
 | JDB | `JDB` | `JDB` (no mismatch) |
 | BNG | `BNG` | `BNG` (no mismatch) |
 | YB | `YB` | `YB` (no mismatch) — confirmed in production |
-| ACEWIN | `AW` — inferred from the two-word-initials pattern, **awaiting Brian's confirmation** | `ACEWIN` |
+| ACEWIN | `AW` — two-word-initials pattern; used in `AWPHPGE12201227` (2026-12-14) and stated to Brian without objection | `ACEWIN` |
 | MG / MicroGaming | `MG` — Brian writes "MG" in briefs | `MGGAMING` — confirmed in production (1 record) |
 | PLAYSTAR | `PS` — confirmed by Brian | `PLAYSTAR` — confirmed by Brian (absent from the 354-record production sample) |
 | F1 | `F1` | `F1` — confirmed by Brian (absent from the collection and from the production sample) |

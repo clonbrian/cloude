@@ -289,6 +289,21 @@ Brian writes both 「三級單寶」 and 「單寶箱」, and they do not resolv
 
 Confirmed by Brian on 2026-12-14 when both readings were put to him. 「單」 in the single-tier name is not a box count — do not carry the 3-tier's `1` across.
 
+## Checking the 張數 lines Brian sends back
+
+He supplies stock as `<daily>張, <daily>*<days>= <total>張`, e.g. `1600張, 1600張*19=30.4k張`. Two checks, and the 2026-12-14 batch failed one of each:
+
+1. **Re-do the multiplication.** `k` means thousands, so `4.75k` is 4,750. BNG's 2500 row read `500張, 500張*19= 4.75k張` — 500×19 is 9,500, not 4,750.
+2. **Check the daily count against the probability ratio.** Within one activity the daily counts are almost always a constant multiple of the probability: BNG ×50 (32%→1600, 10%→500, 5%→250), ACEWIN ×30, KM ×20, JILI roulette ×10. A row that breaks the multiple is the suspect one. BNG's 2500 at 5% should be 250 by the ×50 rule — which agreed with the stated total and with the sibling 2000 row, so Brian confirmed 250.
+
+Where the daily figure and the stated total disagree, **ask** — the stock is a cost commitment. Where the typo is only inside the arithmetic and the daily figure and the total already agree, say it in one line and build: the JILI roulette row read `370張, 740*22= 8140張`, and both 370 and 8,140 were right, so only the `740` in the middle was wrong.
+
+The `×ratio` observation is a smell test, not a law — the Hacksaw 多戳 build deliberately broke it (see "Equal probability with unequal stock"). Use it to find the row to question, never to silently rewrite a figure.
+
+## Brian re-sends only the delta
+
+When he comes back to an activity already discussed he does not repeat the whole brief: 「有給過的數據我就不再給了喔, 只給部分的」 (2026-12-14). Merge the new lines into what is already on file — `references/pending-builds.md` for anything parked, and the conversation otherwise — rather than treating a short brief as a complete one. If a value is in neither place, ask for that value rather than for the brief again.
+
 ## Single-tier pool stock is not in the brief — ask, do not invent
 
 A TREASURE_PICK single-tier or GOLDEN_EGG brief gives the per-player daily cap (「每天50張」) and the turnover per ticket, but usually **not** the per-prize stock that `prizeDistribution.prizes` needs. The stored records carry real figures (`5400 / 4500 / 3600`, `2400 / 2000 / 1000`) that are authored separately and are **not** probability-proportional, so they cannot be derived.

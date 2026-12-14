@@ -468,6 +468,49 @@ Built for `KMVNDTP12210109`, reusing the stored `SVVND3AR07150730` wording (`vé
 
 ---
 
+### Burmese copy for a MYR market — Roulette — from the stored MMK record
+
+MYR is a Burmese-speaking market, so a MYR roulette reuses the stored MMK roulette copy (`JDBMMKRL07200802`) with three substitutions and nothing else: symbol `K` → `RM`, clearing time `10:30 (AM)` → `12:00 (PM)`, and the numbers. Built this way for `JILIMYRRL12160106`.
+
+Note this record writes the VIP-point line with `လောင်းပါက` ("if you bet"), not the `ပြည့်တိုင်း` that Brian asked for on the **3-tier** type. It is kept as the production record has it — an approved record for this exact type outranks a correction made against another type. Raise it with Brian once if a MYR/MMK roulette comes up again; do not change it unilaterally.
+
+```html
+<!-- Footer Html 即時版-->
+<div class="ticket-box">
+    <ul class="list-dot">
+        <li>ဘောနပ်စ်ဂိမ်း 8 ခုတွင် <span style="color:#FFD700;"><strong> RM 800</strong></span> လောင်းပါက<br> တိကက် <span style="color:#FFD700;"><strong> 1</strong></span> စောင် ရရှိမည်</li>
+		<li>ကစားသမားတစ်ဦးလျှင် တစ်နေ့ အများဆုံး တိကက် 50 စောင်။</li>
+		<li><span style="color:#FFD700;"><strong>ဆုကြေးရယူခြင်း</strong></span>: တိကက် 1 စောင် ဖြင့် ကျပန်းဆုကြေးကို ချက်ချင်းရယူနိုင်သည်!</li>
+		<li>တိကက်အားလုံးကို 08-01-2027, 12:00 (PM) မတိုင်မီ ရယူပြီးစီးရမည်။</li>
+		<li>ဘောနပ်စ်ဂိမ်း 8 ခုတွင် <span style="color:#FFD700;"><strong> RM 100 </strong></span> လောင်းပါက<br> MPS VIP Point <span style="color:#FFD700;"><strong> 1</strong></span> မှတ် ရရှိမည်။</li>
+        <li>MPS VIP Point 1 မှတ်သည် RM 1 နှင့် မညီမျပါ။</li>
+        <li>ကစားသမားသည် MPS VIP Points အရေအတွက်ကို Menu/ Member Info တွင် စစ်ဆေးနိုင်သည်။</li>
+		<li>EX: ဘောနပ်စ်ဂိမ်း 8 ခုတွင် RM 800 လောင်းပါက တိကက် 1 စောင် နှင့် MPS VIP Points 8 မှတ် ရရှိမည်။</li>
+        <li>ကုမ္ပဏီသည် ပရိုမိုးရှင်းကို အချိန်မရွေး ပြင်ဆင်ခြင်း၊ ရပ်ဆိုင်းခြင်း သို့မဟုတ် ပယ်ဖျက်ခြင်း ပြုလုပ်ပိုင်ခွင့်ရှိသည်။</li>
+	</ul>
+</div>
+```
+
+Hint rows and the EX block, same record, with `နေ့ <Burmese numeral>` day labels:
+
+```html
+<!-- Hint Html -->
+<div class="tooltip-box">
+    <ul class="list-dot">
+        <li>နေ့ ၁ 16-12 12:00 ~ 17-12 12:00</li>
+        <li>နေ့ ၂ 17-12 12:00 ~ 18-12 12:00</li>
+        <li>နေ့ ၃ 18-12 12:00 ~ 19-12 12:00</li>
+        <li>နေ့ ၄ 19-12 12:00 ~ 20-12 12:00</li>
+        <li>နေ့ ၅ 20-12 12:00 ~ 21-12 12:00</li>
+        <li>နေ့ ၆ 21-12 12:00 ~ 22-12 12:00</li>
+        <li>နေ့ ၇ 22-12 12:00 ~ 23-12 12:00</li>
+        <li>နေ့ ၈ 23-12 12:00 ~ 24-12 12:00</li>
+        <li>နေ့ ၉ 24-12 12:00 ~ 25-12 12:00</li>
+        
+```
+
+---
+
 ## Signup (with Challenge)
 ```html
 <!-- Footer Html SingUp Bonus-->

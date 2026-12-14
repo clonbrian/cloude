@@ -4007,7 +4007,7 @@
           "formdata": [
             {
               "key": "prizeDisplayOrder",
-              "value": "{\"mini\":[\"2\",\"5\",\"8\",\"12\",\"20\",\"30\",\"50\",\"100\",\"500\"],\"major\":[\"5\",\"10\",\"15\",\"25\",\"30\",\"50\",\"80\",\"180\",\"1500\"],\"mega\":[\"15\",\"30\",\"40\",\"50\",\"70\",\"100\",\"200\",\"400\",\"5000\"]}",
+              "value": "300,500,1000,1500,2000,2500,3000,5000,30000",
               "type": "text"
             },
             {
@@ -4032,32 +4032,32 @@
             },
             {
               "key": "bonusId",
-              "value": "YBPHP3TP12211230",
+              "value": "BNGMMKTP12160103",
               "type": "text"
             },
             {
               "key": "startDate",
-              "value": "2026-12-21 12",
+              "value": "2026-12-16 12",
               "type": "text"
             },
             {
               "key": "endDate",
-              "value": "2026-12-31 12",
+              "value": "2027-01-04 12",
               "type": "text"
             },
             {
               "key": "bannerStartTime",
-              "value": "2026-12-21 12",
+              "value": "2026-12-16 12",
               "type": "text"
             },
             {
               "key": "drawFinishDate",
-              "value": "2026-12-20 12",
+              "value": "2026-12-15 12",
               "type": "text"
             },
             {
               "key": "redeemDeadlineDate",
-              "value": "2027-01-01 12",
+              "value": "2027-01-05 12",
               "type": "text"
             },
             {
@@ -4072,7 +4072,7 @@
             },
             {
               "key": "platform",
-              "value": "YB",
+              "value": "BNG",
               "type": "text"
             },
             {
@@ -4082,12 +4082,12 @@
             },
             {
               "key": "currency",
-              "value": "PHP",
+              "value": "MMK",
               "type": "text"
             },
             {
               "key": "walletCurrency",
-              "value": "PHP",
+              "value": "MMK",
               "type": "text"
             },
             {
@@ -4102,17 +4102,17 @@
             },
             {
               "key": "updateTime",
-              "value": "2026-12-14 17:30:00.000",
+              "value": "2026-12-14 17:55:00.000",
               "type": "text"
             },
             {
               "key": "createTime",
-              "value": "2026-12-14 17:30:00.000",
+              "value": "2026-12-14 17:55:00.000",
               "type": "text"
             },
             {
               "key": "isInstantPay",
-              "value": "true",
+              "value": "false",
               "type": "text"
             },
             {
@@ -4122,12 +4122,12 @@
             },
             {
               "key": "grandPrize",
-              "value": "10000000",
+              "value": "500000000",
               "type": "text"
             },
             {
               "key": "turnoverPerTicket",
-              "value": "1",
+              "value": "300000",
               "type": "text"
             },
             {
@@ -4137,7 +4137,7 @@
             },
             {
               "key": "maxTicketPerPlayer",
-              "value": "0",
+              "value": "100",
               "type": "text"
             },
             {
@@ -4147,7 +4147,7 @@
             },
             {
               "key": "presentPrizeNum",
-              "value": "1",
+              "value": "9",
               "type": "text"
             },
             {
@@ -4197,7 +4197,7 @@
             },
             {
               "key": "requiredGames",
-              "value": "{\"YB\":[\"1068\",\"1048\",\"1072\",\"1070\",\"1051\",\"1060\",\"1071\",\"1075\"]}",
+              "value": "{\"BNG\":[\"948\",\"986\",\"1031\",\"864\",\"1066\",\"875\",\"1082\",\"1065\"]}",
               "type": "text"
             },
             {
@@ -4217,7 +4217,7 @@
             },
             {
               "key": "prizeDistribution",
-              "value": "{\"mini\":{\"probability\":{\"2\":20,\"5\":20,\"8\":20,\"12\":15,\"20\":13,\"30\":5,\"50\":5,\"100\":2,\"500\":0},\"adjust\":{\"min\":-50,\"max\":50},\"prizes\":{\"2\":2147483647,\"5\":2147483647,\"8\":2147483647,\"12\":2147483647,\"20\":2147483647,\"30\":2147483647,\"50\":2147483647,\"100\":2147483647,\"500\":2147483647},\"turnoverPerTicket\":3200,\"maxTicketPerPlayer\":1},\"major\":{\"probability\":{\"5\":20,\"10\":20,\"15\":20,\"25\":15,\"30\":13,\"50\":5,\"80\":5,\"180\":2,\"1500\":0},\"adjust\":{\"min\":-50,\"max\":50},\"prizes\":{\"5\":2147483647,\"10\":2147483647,\"15\":2147483647,\"25\":2147483647,\"30\":2147483647,\"50\":2147483647,\"80\":2147483647,\"180\":2147483647,\"1500\":2147483647},\"turnoverPerTicket\":8800,\"maxTicketPerPlayer\":1},\"mega\":{\"probability\":{\"15\":17,\"30\":17,\"40\":17,\"50\":17,\"70\":17,\"100\":7,\"200\":6,\"400\":2,\"5000\":0},\"adjust\":{\"min\":-50,\"max\":50},\"prizes\":{\"15\":2147483647,\"30\":2147483647,\"40\":2147483647,\"50\":2147483647,\"70\":2147483647,\"100\":2147483647,\"200\":2147483647,\"400\":2147483647,\"5000\":2147483647},\"turnoverPerTicket\":25000,\"maxTicketPerPlayer\":9999},\"instantPaySetting\":{\"ticketExpireDays\":7}}",
+              "value": "{\"probability\":{\"300\":32,\"500\":32,\"1000\":10,\"1500\":10,\"2000\":5,\"2500\":5,\"3000\":3,\"5000\":3,\"30000\":0},\"adjust\":{\"min\":-50,\"max\":50},\"prizes\":{\"300\":30400,\"500\":30400,\"1000\":9500,\"1500\":9500,\"2000\":4750,\"2500\":4750,\"3000\":5700,\"5000\":5700,\"30000\":0}}",
               "type": "text"
             },
             {
@@ -4232,12 +4232,12 @@
             },
             {
               "key": "isAllowRankReward",
-              "value": "true",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "rankRewardSetting",
-              "value": "{\"daily\":\"400,400,400,400,1000,1000,1000,1000,2300\"}",
+              "value": "",
               "type": "text"
             },
             {
@@ -4257,17 +4257,17 @@
             },
             {
               "key": "hintHtml",
-              "value": "<!-- Hint Html -->\n<div class=\"tooltip-box\">\n    <ul class=\"list-dot\">\n        <li>1st day 21/12 12:00 PM ~ 22/12 12:00 PM</li>\n        <li>2nd day 22/12 12:00 PM ~ 23/12 12:00 PM</li>\n        <li>3rd day 23/12 12:00 PM ~ 24/12 12:00 PM</li>\n        <li>4th day 24/12 12:00 PM ~ 25/12 12:00 PM</li>\n        <li>5th day 25/12 12:00 PM ~ 26/12 12:00 PM</li>\n        <li>6th day 26/12 12:00 PM ~ 27/12 12:00 PM</li>\n        <li>7th day 27/12 12:00 PM ~ 28/12 12:00 PM</li>\n        <li>8th day 28/12 12:00 PM ~ 29/12 12:00 PM</li>\n        <li>9th day 29/12 12:00 PM ~ 30/12 12:00 PM</li>\n        <li>10th day 30/12 12:00 PM ~ 31/12 12:00 PM</li>\n    </ul>\n</div>",
+              "value": "<!-- Hint Html -->\n<div class=\"tooltip-box\">\n    <ul class=\"list-dot\">\n        <li>နေ့ ၁ 16-12 10:30 ~ 17-12 10:30</li>\n        <li>နေ့ ၂ 17-12 10:30 ~ 18-12 10:30</li>\n        <li>နေ့ ၃ 18-12 10:30 ~ 19-12 10:30</li>\n        <li>နေ့ ၄ 19-12 10:30 ~ 20-12 10:30</li>\n        <li>နေ့ ၅ 20-12 10:30 ~ 21-12 10:30</li>\n        <li>နေ့ ၆ 21-12 10:30 ~ 22-12 10:30</li>\n        <li>နေ့ ၇ 22-12 10:30 ~ 23-12 10:30</li>\n        <li>နေ့ ၈ 23-12 10:30 ~ 24-12 10:30</li>\n        <li>နေ့ ၉ 24-12 10:30 ~ 25-12 10:30</li>\n        <li>နေ့ ၁၀ 25-12 10:30 ~ 26-12 10:30</li>\n        <li>နေ့ ၁၁ 26-12 10:30 ~ 27-12 10:30</li>\n        <li>နေ့ ၁၂ 27-12 10:30 ~ 28-12 10:30</li>\n        <li>နေ့ ၁၃ 28-12 10:30 ~ 29-12 10:30</li>\n        <li>နေ့ ၁၄ 29-12 10:30 ~ 30-12 10:30</li>\n        <li>နေ့ ၁၅ 30-12 10:30 ~ 31-12 10:30</li>\n        <li>နေ့ ၁၆ 31-12 10:30 ~ 01-01 10:30</li>\n        <li>နေ့ ၁၇ 01-01 10:30 ~ 02-01 10:30</li>\n        <li>နေ့ ၁၈ 02-01 10:30 ~ 03-01 10:30</li>\n        <li>နေ့ ၁၉ 03-01 10:30 ~ 04-01 10:30</li>\n\tEX:\n\t<ul class=\"list-dot\">\n        <li>K 3,000,000 လောင်းပါက တိကက် 10 စောင် ရရှိမည်</li>\n        <li>K 6,000,000 လောင်းပါက တိကက် 20 စောင် ရရှိမည်</li>\n        <li>K 15,000,000 လောင်းပါက တိကက် 50 စောင် ရရှိမည်</li>\n        <li>K 21,000,000 လောင်းပါက တိကက် 70 စောင် ရရှိမည်</li>\n        <li>K 30,000,000 လောင်းပါက တိကက် 100 စောင် ရရှိမည်</li>\n\t</ul>\n</div>",
               "type": "text"
             },
             {
               "key": "footerHtml",
-              "value": "<!-- Footer Html -->\n<div class=\"ticket-box\">\n    <ul class=\"list-dot\">\n        <li>Bet 8 bonus games to earn tier tickets.</li>\n        <li>Players can receive unlimited tickets.</li>\n        <li>The event starts from LV1. LV2 will be unlocked after LV1 reaches its max ticket amount, and LV3 will be unlocked after LV2 reaches its max ticket amount.</li>\n        <li class=\"ticket-tier-summary\">\n            <ul class=\"ticket-tier-list\">\n                <li class=\"ticket-tier-item tier-min\">\n                    <span class=\"ticket-tier-label\">\n                        <i class=\"icon icon-ticket\" aria-hidden=\"true\"></i>\n                        LV1\n                    </span>\n                    <span class=\"ticket-tier-caption\">Max Payout :</span>\n                    <span class=\"txt-rate PHP\" id=\"miniMaxPrize\"></span>\n                </li>\n                <li class=\"ticket-tier-item tier-med\">\n                    <span class=\"ticket-tier-label\">\n                        <i class=\"icon icon-ticket\" aria-hidden=\"true\"></i>\n                        LV2\n                    </span>\n                    <span class=\"ticket-tier-caption\">Max Payout :</span>\n                    <span class=\"txt-rate PHP\" id=\"majorMaxPrize\"></span>\n                </li>\n                <li class=\"ticket-tier-item tier-max\">\n                    <span class=\"ticket-tier-label\">\n                        <i class=\"icon icon-ticket\" aria-hidden=\"true\"></i>\n                        LV3\n                    </span>\n                    <span class=\"ticket-tier-caption\">Max Payout :</span>\n                    <span class=\"txt-rate PHP\" id=\"megaMaxPrize\"></span>\n                </li>\n            </ul>\n        </li>\n        <li><span style=\"color:#FFD700;\"><strong>Bonus Claim</strong></span>: once players reach the required turnover, <span style=\"color:#FFD700;\">click the treasure box</span> to redeem tickets of the corresponding level, and the rewards will be credited instantly.</li>\n        <li><span style=\"color:#FFD700;\"><strong>Tickets must be redeemed within 7 days of issue and no later than the Redeem Day, whichever comes first.</strong></span></li>\n        <li><span style=\"color:#FFD700;\"><strong>If the rewards are not claimed, all rewards will be cleared at 12:00 PM.</strong></span></li>\n        <li>Bet 8 bonus games for <strong>₱100</strong> to get <strong>1</strong> MPS VIP Point.</li>\n        <li>1 MPS VIP Point is not equivalent to <strong>₱1</strong>.</li>\n        <li>Players can check the number of MPS VIP Points at Menu / Member Info.</li>\n        <li>Company reserves the right to amend, suspend or cancel the promotion at any time.</li>\n    </ul>\n</div>",
+              "value": "<!-- Footer Html 即時版-->\n<div class=\"ticket-box\">\n    <ul class=\"list-dot\">\n        <li>ဘောနပ်စ်ဂိမ်း 8 ခုတွင် <span style=\"color:#FFD700;\"><strong> K 300,000</strong></span> လောင်းပါက<br> တိကက် <span style=\"color:#FFD700;\"><strong> 1</strong></span> စောင် ရရှိမည်</li>\n\t\t<li>ကစားသမားတစ်ဦးလျှင် တစ်နေ့ အများဆုံး တိကက် 100 စောင်။</li>\n\t\t<li><span style=\"color:#FFD700;\"><strong>ဆုကြေးရယူခြင်း</strong></span>: တိကက် 1 စောင် ဖြင့် ကျပန်းဆုကြေးကို ချက်ချင်းရယူနိုင်သည်!</li>\n\t\t<li>တိကက်အားလုံးကို 05-01-2027, 10:30 (AM) မတိုင်မီ ရယူပြီးစီးရမည်။</li>\n\t\t<li>ဘောနပ်စ်ဂိမ်း 8 ခုတွင် <span style=\"color:#FFD700;\"><strong> K 100 </strong></span> လောင်းပါက<br> MPS VIP Point <span style=\"color:#FFD700;\"><strong> 1</strong></span> မှတ် ရရှိမည်။</li>\n        <li>MPS VIP Point 1 မှတ်သည် K 1 နှင့် မညီမျပါ။</li>\n        <li>ကစားသမားသည် MPS VIP Points အရေအတွက်ကို Menu/ Member Info တွင် စစ်ဆေးနိုင်သည်။</li>\n\t\t<li>EX: ဘောနပ်စ်ဂိမ်း 8 ခုတွင် K 300,000 လောင်းပါက တိကက် 1 စောင် နှင့် MPS VIP Points 3,000 မှတ် ရရှိမည်။</li>\n        <li>ကုမ္ပဏီသည် ပရိုမိုးရှင်းကို အချိန်မရွေး ပြင်ဆင်ခြင်း၊ ရပ်ဆိုင်းခြင်း သို့မဟုတ် ပယ်ဖျက်ခြင်း ပြုလုပ်ပိုင်ခွင့်ရှိသည်။</li>\n\t</ul>\n</div>",
               "type": "text"
             },
             {
               "key": "infoHtml",
-              "value": "<!-- Info Html -->",
+              "value": "<!-- Info Html --> ယနေ့ သင် <span id=\"eventTurnover\" class=\"txt-rate\"></span> <!--今天投了多少--> လောင်းထားပြီး → တိကက် <span id=\"todayTickets\"></span><!--今天的票--> စောင် ရရှိပြီ <br> နောက်ထပ် <span id=\"needMoreTurnover\" class=\"txt-rate\"></span><!--再投多少--> လောင်းပါက တိကက် <span id=\"earnTicket\"></span><!--可以再拿幾張票--> စောင် ထပ်ရရှိမည်",
               "type": "text"
             },
             {
@@ -4277,7 +4277,7 @@
             },
             {
               "key": "backgroundUrl",
-              "value": "img.mpsimg.com/Bonusevent/Background/11543YBPH4TR_BG.webp",
+              "value": "img.mpsimg.com/Bonusevent/Background/11533BNGMM2TR_BG.webp",
               "type": "text"
             },
             {
@@ -4287,7 +4287,7 @@
             },
             {
               "key": "gameHallBannerUrl",
-              "value": "img.mpsimg.com/Bonusevent/Banner/11543YBPH4TR.webp",
+              "value": "img.mpsimg.com/Bonusevent/Banner/11533BNGMM2TR.webp",
               "type": "text"
             },
             {
@@ -4333,7 +4333,7 @@
           "formdata": [
             {
               "key": "prizeDisplayOrder",
-              "value": "",
+              "value": "2,5,8,12,20,30,50,100,500",
               "type": "text"
             },
             {
@@ -4348,42 +4348,42 @@
             },
             {
               "key": "presentType",
-              "value": "",
+              "value": "GOLDEN_EGG",
               "type": "text"
             },
             {
               "key": "skinName",
-              "value": "",
+              "value": "egg",
               "type": "text"
             },
             {
               "key": "bonusId",
-              "value": "",
+              "value": "AWPHPGE12201227",
               "type": "text"
             },
             {
               "key": "startDate",
-              "value": "",
+              "value": "2026-12-20 12",
               "type": "text"
             },
             {
               "key": "endDate",
-              "value": "",
+              "value": "2026-12-28 12",
               "type": "text"
             },
             {
               "key": "bannerStartTime",
-              "value": "",
+              "value": "2026-12-20 12",
               "type": "text"
             },
             {
               "key": "drawFinishDate",
-              "value": "",
+              "value": "2026-12-19 12",
               "type": "text"
             },
             {
               "key": "redeemDeadlineDate",
-              "value": "",
+              "value": "2026-12-29 12",
               "type": "text"
             },
             {
@@ -4398,22 +4398,22 @@
             },
             {
               "key": "platform",
-              "value": "",
+              "value": "ACEWIN",
               "type": "text"
             },
             {
               "key": "isShowEasyGame",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "currency",
-              "value": "",
+              "value": "PHP",
               "type": "text"
             },
             {
               "key": "walletCurrency",
-              "value": "",
+              "value": "PHP",
               "type": "text"
             },
             {
@@ -4423,112 +4423,112 @@
             },
             {
               "key": "accessLevel",
-              "value": "",
+              "value": "public",
               "type": "text"
             },
             {
               "key": "updateTime",
-              "value": "",
+              "value": "2026-12-14 17:55:00.000",
               "type": "text"
             },
             {
               "key": "createTime",
-              "value": "",
+              "value": "2026-12-14 17:55:00.000",
               "type": "text"
             },
             {
               "key": "isInstantPay",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isJackpotMode",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "grandPrize",
-              "value": "",
+              "value": "5000000",
               "type": "text"
             },
             {
               "key": "turnoverPerTicket",
-              "value": "",
+              "value": "2999",
               "type": "text"
             },
             {
               "key": "turnoverPerPoint",
-              "value": "",
+              "value": "100",
               "type": "text"
             },
             {
               "key": "maxTicketPerPlayer",
-              "value": "",
+              "value": "50",
               "type": "text"
             },
             {
               "key": "issueType",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "presentPrizeNum",
-              "value": "",
+              "value": "3",
               "type": "text"
             },
             {
               "key": "isAllowChallenge",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isForcingChallenge",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isChallengeFailNoBonus",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "bonusMultiplier",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "turnoverMultiplier",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "minBonusToMultiply",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "challengeExpireHours",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "isStickerSliding",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isOnlyApp",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "requiredGames",
-              "value": "",
+              "value": "{\"ACEWIN\":[\"1045\",\"1110\",\"1022\",\"1050\",\"1026\",\"1089\",\"5706\",\"5703\"]}",
               "type": "text"
             },
             {
               "key": "challengeGames",
-              "value": "",
+              "value": "{}",
               "type": "text"
             },
             {
@@ -4538,12 +4538,12 @@
             },
             {
               "key": "dailyMissionSetting",
-              "value": "",
+              "value": "{}",
               "type": "text"
             },
             {
               "key": "prizeDistribution",
-              "value": "",
+              "value": "{\"probability\":{\"2\":20,\"5\":20,\"8\":20,\"12\":15,\"20\":13,\"30\":5,\"50\":5,\"100\":2,\"500\":0},\"adjust\":{\"min\":-50,\"max\":50},\"prizes\":{\"2\":4800,\"5\":4800,\"8\":4800,\"12\":3600,\"20\":3120,\"30\":1200,\"50\":1200,\"100\":480,\"500\":0}}",
               "type": "text"
             },
             {
@@ -4553,17 +4553,17 @@
             },
             {
               "key": "miniGamePrizeDistribution",
-              "value": "",
+              "value": "{}",
               "type": "text"
             },
             {
               "key": "isAllowRankReward",
-              "value": "",
+              "value": "true",
               "type": "text"
             },
             {
               "key": "rankRewardSetting",
-              "value": "",
+              "value": "{\"daily\":\"400,400,400,400,900,900,900,900,2100\"}",
               "type": "text"
             },
             {
@@ -4583,17 +4583,17 @@
             },
             {
               "key": "hintHtml",
-              "value": "",
+              "value": "<!-- Hint Html -->\n<div class=\"tooltip-box\">\n    <ul class=\"list-dot\">\n        <li>1st day 20/12 12:00 ~ 21/12 12:00</li>\n        <li>2nd day 21/12 12:00 ~ 22/12 12:00</li>\n        <li>3rd day 22/12 12:00 ~ 23/12 12:00</li>\n        <li>4th day 23/12 12:00 ~ 24/12 12:00</li>\n        <li>5th day 24/12 12:00 ~ 25/12 12:00</li>\n        <li>6th day 25/12 12:00 ~ 26/12 12:00</li>\n        <li>7th day 26/12 12:00 ~ 27/12 12:00</li>\n        <li>8th day 27/12 12:00 ~ 28/12 12:00</li>\n        EX:\n    <ul class=\"list-dot\">\n        <li>Bet ₱29,990 get 10 tickets</li>\n        <li>Bet ₱59,980 get 20 tickets</li>\n        <li>Bet ₱89,970 get 30 tickets</li>\n        <li>Bet ₱119,960 get 40 tickets</li>\n        <li>Bet ₱149,950 get 50 tickets</li>\n    </ul>\n</div>",
               "type": "text"
             },
             {
               "key": "footerHtml",
-              "value": "",
+              "value": "<!-- Footer Html -->\n<div class=\"ticket-box\">\n    <ul class=\"list-dot\">\n        <li>Bet 8 bonus games for <span style=\"color:#FFD700;\"><strong> ₱2,999</strong></span> to<br> get <span style=\"color:#FFD700;\"><strong> 1</strong></span> ticket.</li>\n\t\t<li>Max 50 tickets per person per day.</li>\n\t\t<li><span style=\"color:#FFD700;\"><strong>Bonus Claim</strong></span>: redeem 1/10/100 tickets to get random bonus instantly</li>\n\t\t<li>All tickets must redeem before 29th, DEC 2026, 12:00 (PM)</li>\n\t\t<li>Bet 8 bonus games for <span style=\"color:#FFD700;\"><strong> ₱100</strong></span> to<br> get <span style=\"color:#FFD700;\"><strong> 1</strong></span> MPS VIP Point.</li>\n        <li>1 MPS VIP Point is not equivalent to 1 peso.</li>\n        <li>Player can check number of MPS VIP Points at Menu/Member Info.</li>\n\t\t<li>EX: Bet 8 bonus games for ₱2,999 will get 1 ticket and 29 MPS VIP Points.</li>\n\t\t<li>Company reserves the right to amend, suspend or cancel the promotion at any time.</li>\n\t</ul>\n</div>",
               "type": "text"
             },
             {
               "key": "infoHtml",
-              "value": "",
+              "value": "<!-- Info Html -->\nTODAY you bet <span id=\"eventTurnover\"  class=\"txt-rate\"></span> <!--今天投了多少--> → \n<span id=\"todayTickets\"></span><!--今天的票--> ticket(s) <br>\nBet <span id=\"needMoreTurnover\"  class=\"txt-rate\"></span><!--再投多少-->\nto get <span id=\"earnTicket\"></span><!--可以再拿幾張票--> more ticket",
               "type": "text"
             },
             {
@@ -4603,7 +4603,7 @@
             },
             {
               "key": "backgroundUrl",
-              "value": "",
+              "value": "img.mpsimg.com/Bonusevent/Background/11584ACEWINPH3GE_BG.webp",
               "type": "text"
             },
             {
@@ -4613,7 +4613,7 @@
             },
             {
               "key": "gameHallBannerUrl",
-              "value": "",
+              "value": "img.mpsimg.com/Bonusevent/Banner/11584ACEWINPH3GE.webp",
               "type": "text"
             },
             {
@@ -4659,7 +4659,7 @@
           "formdata": [
             {
               "key": "prizeDisplayOrder",
-              "value": "",
+              "value": "2,4,7,15,20,30,50,500",
               "type": "text"
             },
             {
@@ -4674,7 +4674,7 @@
             },
             {
               "key": "presentType",
-              "value": "",
+              "value": "TREASURE_PICK",
               "type": "text"
             },
             {
@@ -4684,32 +4684,32 @@
             },
             {
               "key": "bonusId",
-              "value": "",
+              "value": "KMVNDTP12210109",
               "type": "text"
             },
             {
               "key": "startDate",
-              "value": "",
+              "value": "2026-12-21 12",
               "type": "text"
             },
             {
               "key": "endDate",
-              "value": "",
+              "value": "2027-01-10 12",
               "type": "text"
             },
             {
               "key": "bannerStartTime",
-              "value": "",
+              "value": "2026-12-21 12",
               "type": "text"
             },
             {
               "key": "drawFinishDate",
-              "value": "",
+              "value": "2026-12-20 12",
               "type": "text"
             },
             {
               "key": "redeemDeadlineDate",
-              "value": "",
+              "value": "2027-01-11 12",
               "type": "text"
             },
             {
@@ -4724,22 +4724,22 @@
             },
             {
               "key": "platform",
-              "value": "",
+              "value": "KINGMIDAS",
               "type": "text"
             },
             {
               "key": "isShowEasyGame",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "currency",
-              "value": "",
+              "value": "VND",
               "type": "text"
             },
             {
               "key": "walletCurrency",
-              "value": "",
+              "value": "VND",
               "type": "text"
             },
             {
@@ -4749,112 +4749,112 @@
             },
             {
               "key": "accessLevel",
-              "value": "",
+              "value": "public",
               "type": "text"
             },
             {
               "key": "updateTime",
-              "value": "",
+              "value": "2026-12-14 17:55:00.000",
               "type": "text"
             },
             {
               "key": "createTime",
-              "value": "",
+              "value": "2026-12-14 17:55:00.000",
               "type": "text"
             },
             {
               "key": "isInstantPay",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isJackpotMode",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "grandPrize",
-              "value": "",
+              "value": "10000000",
               "type": "text"
             },
             {
               "key": "turnoverPerTicket",
-              "value": "",
+              "value": "1999",
               "type": "text"
             },
             {
               "key": "turnoverPerPoint",
-              "value": "",
+              "value": "100",
               "type": "text"
             },
             {
               "key": "maxTicketPerPlayer",
-              "value": "",
+              "value": "50",
               "type": "text"
             },
             {
               "key": "issueType",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "presentPrizeNum",
-              "value": "",
+              "value": "8",
               "type": "text"
             },
             {
               "key": "isAllowChallenge",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isForcingChallenge",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isChallengeFailNoBonus",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "bonusMultiplier",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "turnoverMultiplier",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "minBonusToMultiply",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "challengeExpireHours",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "isStickerSliding",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isOnlyApp",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "requiredGames",
-              "value": "",
+              "value": "{\"KINGMIDAS\":[\"298\",\"304\",\"278\",\"277\",\"297\",\"248\",\"203\",\"155\"]}",
               "type": "text"
             },
             {
               "key": "challengeGames",
-              "value": "",
+              "value": "{}",
               "type": "text"
             },
             {
@@ -4864,12 +4864,12 @@
             },
             {
               "key": "dailyMissionSetting",
-              "value": "",
+              "value": "{}",
               "type": "text"
             },
             {
               "key": "prizeDistribution",
-              "value": "",
+              "value": "{\"probability\":{\"2\":40,\"4\":20,\"7\":20,\"15\":6,\"20\":6,\"30\":6,\"50\":2,\"500\":0},\"adjust\":{\"min\":-50,\"max\":50},\"prizes\":{\"2\":16000,\"4\":8000,\"7\":8000,\"15\":2400,\"20\":2400,\"30\":2400,\"50\":800,\"500\":0}}",
               "type": "text"
             },
             {
@@ -4879,12 +4879,12 @@
             },
             {
               "key": "miniGamePrizeDistribution",
-              "value": "",
+              "value": "{}",
               "type": "text"
             },
             {
               "key": "isAllowRankReward",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
@@ -4909,17 +4909,17 @@
             },
             {
               "key": "hintHtml",
-              "value": "",
+              "value": "<!-- Hint Html -->\n<div class=\"tooltip-box\">\n    <ul class=\"list-dot\">\n        <li>Ngày 1 21-12 11:00 ~ 22-12 11:00</li>\n        <li>Ngày 2 22-12 11:00 ~ 23-12 11:00</li>\n        <li>Ngày 3 23-12 11:00 ~ 24-12 11:00</li>\n        <li>Ngày 4 24-12 11:00 ~ 25-12 11:00</li>\n        <li>Ngày 5 25-12 11:00 ~ 26-12 11:00</li>\n        <li>Ngày 6 26-12 11:00 ~ 27-12 11:00</li>\n        <li>Ngày 7 27-12 11:00 ~ 28-12 11:00</li>\n        <li>Ngày 8 28-12 11:00 ~ 29-12 11:00</li>\n        <li>Ngày 9 29-12 11:00 ~ 30-12 11:00</li>\n        <li>Ngày 10 30-12 11:00 ~ 31-12 11:00</li>\n        <li>Ngày 11 31-12 11:00 ~ 01-01 11:00</li>\n        <li>Ngày 12 01-01 11:00 ~ 02-01 11:00</li>\n        <li>Ngày 13 02-01 11:00 ~ 03-01 11:00</li>\n        <li>Ngày 14 03-01 11:00 ~ 04-01 11:00</li>\n        <li>Ngày 15 04-01 11:00 ~ 05-01 11:00</li>\n        <li>Ngày 16 05-01 11:00 ~ 06-01 11:00</li>\n        <li>Ngày 17 06-01 11:00 ~ 07-01 11:00</li>\n        <li>Ngày 18 07-01 11:00 ~ 08-01 11:00</li>\n        <li>Ngày 19 08-01 11:00 ~ 09-01 11:00</li>\n        <li>Ngày 20 09-01 11:00 ~ 10-01 11:00</li>\n        <p><strong>EX:</strong></p>\n        <ul class=\"list-dot\">\n            <li>Cược ₫ 19.990 K → 10 vé</li>\n            <li>Cược ₫ 39.980 K → 20 vé</li>\n            <li>Cược ₫ 59.970 K → 30 vé</li>\n            <li>Cược ₫ 79.960 K → 40 vé</li>\n            <li>Cược ₫ 99.950 K → 50 vé</li>\n        </ul>\n    </ul>\n</div>",
               "type": "text"
             },
             {
               "key": "footerHtml",
-              "value": "",
+              "value": "<!-- Footer Html -VN-->\n<div class=\"ticket-box\">\n    <ul class=\"list-dot\">\n        <li>Cược 8 trò chơi thưởng đủ <span style=\"color:#FFD700;\"><strong>₫ 1.999 K</strong></span> để nhận <span style=\"color:#FFD700;\"><strong>1</strong></span> vé.</li>\n        <li>Mỗi người chơi tối đa <span style=\"color:#FFD700;\"><strong>50</strong></span> vé mỗi ngày.</li>\n        <li><span style=\"color:#FFD700;\"><strong>Nhận thưởng</strong></span>: đổi 1 vé để nhận thưởng ngẫu nhiên ngay lập tức!</li>\n        <li>Tất cả vé phải đổi trước <span style=\"color:#FFD700;\"><strong>11-01-2027, 11:00 SA</strong></span></li>\n        <li>Cược 8 trò chơi thưởng đủ <span style=\"color:#FFD700;\"><strong>₫ 100 K</strong></span> để nhận <span style=\"color:#FFD700;\"><strong>1</strong></span> Điểm VIP MPS.</li>\n        <li>1 Điểm VIP MPS không tương đương với ₫ 1 (K).</li>\n        <li>Người chơi có thể kiểm tra số Điểm VIP MPS tại Menu / Thông tin thành viên.</li>\n        <li>EX: Cược 8 trò chơi thưởng đủ ₫ 1.999 K sẽ nhận 1 vé và 19 Điểm VIP MPS.</li>\n        <li>Công ty có quyền sửa đổi, tạm ngừng hoặc hủy bỏ khuyến mãi bất cứ lúc nào.</li>\n    </ul>\n</div>",
               "type": "text"
             },
             {
               "key": "infoHtml",
-              "value": "",
+              "value": "<!-- Info Html -->\nTODAY you bet <span id=\"eventTurnover\"  class=\"txt-rate\"></span> <!--今天投了多少--> → \n<span id=\"todayTickets\"></span><!--今天的票--> ticket(s) <br>\nBet <span id=\"needMoreTurnover\"  class=\"txt-rate\"></span><!--再投多少-->\nto get <span id=\"earnTicket\"></span><!--可以再拿幾張票--> more ticket",
               "type": "text"
             },
             {
@@ -4929,7 +4929,7 @@
             },
             {
               "key": "backgroundUrl",
-              "value": "",
+              "value": "img.mpsimg.com/Bonusevent/Background/11582KMVN2TR_BG.webp",
               "type": "text"
             },
             {
@@ -4939,7 +4939,7 @@
             },
             {
               "key": "gameHallBannerUrl",
-              "value": "",
+              "value": "img.mpsimg.com/Bonusevent/Banner/11582KMVN2TR.webp",
               "type": "text"
             },
             {
@@ -4985,7 +4985,7 @@
           "formdata": [
             {
               "key": "prizeDisplayOrder",
-              "value": "",
+              "value": "1,2,3,4,10,15,88,500",
               "type": "text"
             },
             {
@@ -5000,7 +5000,7 @@
             },
             {
               "key": "presentType",
-              "value": "",
+              "value": "ROULETTE",
               "type": "text"
             },
             {
@@ -5010,32 +5010,32 @@
             },
             {
               "key": "bonusId",
-              "value": "",
+              "value": "JILIMYRRL12160106",
               "type": "text"
             },
             {
               "key": "startDate",
-              "value": "",
+              "value": "2026-12-16 12",
               "type": "text"
             },
             {
               "key": "endDate",
-              "value": "",
+              "value": "2027-01-07 12",
               "type": "text"
             },
             {
               "key": "bannerStartTime",
-              "value": "",
+              "value": "2026-12-16 12",
               "type": "text"
             },
             {
               "key": "drawFinishDate",
-              "value": "",
+              "value": "2026-12-15 12",
               "type": "text"
             },
             {
               "key": "redeemDeadlineDate",
-              "value": "",
+              "value": "2027-01-08 12",
               "type": "text"
             },
             {
@@ -5050,22 +5050,22 @@
             },
             {
               "key": "platform",
-              "value": "",
+              "value": "JILI",
               "type": "text"
             },
             {
               "key": "isShowEasyGame",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "currency",
-              "value": "",
+              "value": "MYR",
               "type": "text"
             },
             {
               "key": "walletCurrency",
-              "value": "",
+              "value": "MYR",
               "type": "text"
             },
             {
@@ -5075,112 +5075,112 @@
             },
             {
               "key": "accessLevel",
-              "value": "",
+              "value": "public",
               "type": "text"
             },
             {
               "key": "updateTime",
-              "value": "",
+              "value": "2026-12-14 17:55:00.000",
               "type": "text"
             },
             {
               "key": "createTime",
-              "value": "",
+              "value": "2026-12-14 17:55:00.000",
               "type": "text"
             },
             {
               "key": "isInstantPay",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isJackpotMode",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "grandPrize",
-              "value": "",
+              "value": "1000000",
               "type": "text"
             },
             {
               "key": "turnoverPerTicket",
-              "value": "",
+              "value": "800",
               "type": "text"
             },
             {
               "key": "turnoverPerPoint",
-              "value": "",
+              "value": "100",
               "type": "text"
             },
             {
               "key": "maxTicketPerPlayer",
-              "value": "",
+              "value": "50",
               "type": "text"
             },
             {
               "key": "issueType",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "presentPrizeNum",
-              "value": "",
+              "value": "8",
               "type": "text"
             },
             {
               "key": "isAllowChallenge",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isForcingChallenge",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isChallengeFailNoBonus",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "bonusMultiplier",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "turnoverMultiplier",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "minBonusToMultiply",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "challengeExpireHours",
-              "value": "",
+              "value": "1",
               "type": "text"
             },
             {
               "key": "isStickerSliding",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "isOnlyApp",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
               "key": "requiredGames",
-              "value": "",
+              "value": "{\"JILI\":[\"461\",\"379\",\"678\",\"77\",\"808\",\"736\",\"807\",\"859\"]}",
               "type": "text"
             },
             {
               "key": "challengeGames",
-              "value": "",
+              "value": "{}",
               "type": "text"
             },
             {
@@ -5190,12 +5190,12 @@
             },
             {
               "key": "dailyMissionSetting",
-              "value": "",
+              "value": "{}",
               "type": "text"
             },
             {
               "key": "prizeDistribution",
-              "value": "",
+              "value": "{\"probability\":{\"1\":38,\"2\":37,\"3\":10,\"4\":10,\"10\":3,\"15\":2,\"88\":0,\"500\":0},\"adjust\":{\"min\":-50,\"max\":50},\"prizes\":{\"1\":8360,\"2\":8140,\"3\":2200,\"4\":2200,\"10\":660,\"15\":440,\"88\":0,\"500\":0}}",
               "type": "text"
             },
             {
@@ -5205,12 +5205,12 @@
             },
             {
               "key": "miniGamePrizeDistribution",
-              "value": "",
+              "value": "{}",
               "type": "text"
             },
             {
               "key": "isAllowRankReward",
-              "value": "",
+              "value": "false",
               "type": "text"
             },
             {
@@ -5235,17 +5235,17 @@
             },
             {
               "key": "hintHtml",
-              "value": "",
+              "value": "<!-- Hint Html -->\n<div class=\"tooltip-box\">\n    <ul class=\"list-dot\">\n        <li>နေ့ ၁ 16-12 12:00 ~ 17-12 12:00</li>\n        <li>နေ့ ၂ 17-12 12:00 ~ 18-12 12:00</li>\n        <li>နေ့ ၃ 18-12 12:00 ~ 19-12 12:00</li>\n        <li>နေ့ ၄ 19-12 12:00 ~ 20-12 12:00</li>\n        <li>နေ့ ၅ 20-12 12:00 ~ 21-12 12:00</li>\n        <li>နေ့ ၆ 21-12 12:00 ~ 22-12 12:00</li>\n        <li>နေ့ ၇ 22-12 12:00 ~ 23-12 12:00</li>\n        <li>နေ့ ၈ 23-12 12:00 ~ 24-12 12:00</li>\n        <li>နေ့ ၉ 24-12 12:00 ~ 25-12 12:00</li>\n        <li>နေ့ ၁၀ 25-12 12:00 ~ 26-12 12:00</li>\n        <li>နေ့ ၁၁ 26-12 12:00 ~ 27-12 12:00</li>\n        <li>နေ့ ၁၂ 27-12 12:00 ~ 28-12 12:00</li>\n        <li>နေ့ ၁၃ 28-12 12:00 ~ 29-12 12:00</li>\n        <li>နေ့ ၁၄ 29-12 12:00 ~ 30-12 12:00</li>\n        <li>နေ့ ၁၅ 30-12 12:00 ~ 31-12 12:00</li>\n        <li>နေ့ ၁၆ 31-12 12:00 ~ 01-01 12:00</li>\n        <li>နေ့ ၁၇ 01-01 12:00 ~ 02-01 12:00</li>\n        <li>နေ့ ၁၈ 02-01 12:00 ~ 03-01 12:00</li>\n        <li>နေ့ ၁၉ 03-01 12:00 ~ 04-01 12:00</li>\n        <li>နေ့ ၂၀ 04-01 12:00 ~ 05-01 12:00</li>\n        <li>နေ့ ၂၁ 05-01 12:00 ~ 06-01 12:00</li>\n        <li>နေ့ ၂၂ 06-01 12:00 ~ 07-01 12:00</li>\n\tEX:\n\t<ul class=\"list-dot\">\n        <li>RM 8,000 လောင်းပါက တိကက် 10 စောင် ရရှိမည်</li>\n        <li>RM 16,000 လောင်းပါက တိကက် 20 စောင် ရရှိမည်</li>\n        <li>RM 24,000 လောင်းပါက တိကက် 30 စောင် ရရှိမည်</li>\n        <li>RM 32,000 လောင်းပါက တိကက် 40 စောင် ရရှိမည်</li>\n        <li>RM 40,000 လောင်းပါက တိကက် 50 စောင် ရရှိမည်</li>\n\t</ul>\n</div>",
               "type": "text"
             },
             {
               "key": "footerHtml",
-              "value": "",
+              "value": "<!-- Footer Html 即時版-->\n<div class=\"ticket-box\">\n    <ul class=\"list-dot\">\n        <li>ဘောနပ်စ်ဂိမ်း 8 ခုတွင် <span style=\"color:#FFD700;\"><strong> RM 800</strong></span> လောင်းပါက<br> တိကက် <span style=\"color:#FFD700;\"><strong> 1</strong></span> စောင် ရရှိမည်</li>\n\t\t<li>ကစားသမားတစ်ဦးလျှင် တစ်နေ့ အများဆုံး တိကက် 50 စောင်။</li>\n\t\t<li><span style=\"color:#FFD700;\"><strong>ဆုကြေးရယူခြင်း</strong></span>: တိကက် 1 စောင် ဖြင့် ကျပန်းဆုကြေးကို ချက်ချင်းရယူနိုင်သည်!</li>\n\t\t<li>တိကက်အားလုံးကို 08-01-2027, 12:00 (PM) မတိုင်မီ ရယူပြီးစီးရမည်။</li>\n\t\t<li>ဘောနပ်စ်ဂိမ်း 8 ခုတွင် <span style=\"color:#FFD700;\"><strong> RM 100 </strong></span> လောင်းပါက<br> MPS VIP Point <span style=\"color:#FFD700;\"><strong> 1</strong></span> မှတ် ရရှိမည်။</li>\n        <li>MPS VIP Point 1 မှတ်သည် RM 1 နှင့် မညီမျပါ။</li>\n        <li>ကစားသမားသည် MPS VIP Points အရေအတွက်ကို Menu/ Member Info တွင် စစ်ဆေးနိုင်သည်။</li>\n\t\t<li>EX: ဘောနပ်စ်ဂိမ်း 8 ခုတွင် RM 800 လောင်းပါက တိကက် 1 စောင် နှင့် MPS VIP Points 8 မှတ် ရရှိမည်။</li>\n        <li>ကုမ္ပဏီသည် ပရိုမိုးရှင်းကို အချိန်မရွေး ပြင်ဆင်ခြင်း၊ ရပ်ဆိုင်းခြင်း သို့မဟုတ် ပယ်ဖျက်ခြင်း ပြုလုပ်ပိုင်ခွင့်ရှိသည်။</li>\n\t</ul>\n</div>",
               "type": "text"
             },
             {
               "key": "infoHtml",
-              "value": "",
+              "value": "<!-- Info Html --> ယနေ့ သင် <span id=\"eventTurnover\" class=\"txt-rate\"></span> <!--今天投了多少--> လောင်းထားပြီး → တိကက် <span id=\"todayTickets\"></span><!--今天的票--> စောင် ရရှိပြီ <br> နောက်ထပ် <span id=\"needMoreTurnover\" class=\"txt-rate\"></span><!--再投多少--> လောင်းပါက တိကက် <span id=\"earnTicket\"></span><!--可以再拿幾張票--> စောင် ထပ်ရရှိမည်",
               "type": "text"
             },
             {
@@ -5255,7 +5255,7 @@
             },
             {
               "key": "backgroundUrl",
-              "value": "",
+              "value": "img.mpsimg.com/Bonusevent/Background/11550JILIMYRO_BG.webp",
               "type": "text"
             },
             {
@@ -5265,7 +5265,7 @@
             },
             {
               "key": "gameHallBannerUrl",
-              "value": "",
+              "value": "img.mpsimg.com/Bonusevent/Banner/11550JILIMYRO.webp",
               "type": "text"
             },
             {

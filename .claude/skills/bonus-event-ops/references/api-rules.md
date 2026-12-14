@@ -241,6 +241,15 @@ The only hard requirement is that `probability` values sum to **100**.
 
 **The brief's 每張價值 / per-ticket value is Brian's own cost estimate, not an API field.** It usually equals the probability-weighted expected value, so it is a useful sanity signal — but when it doesn't match, say so in one line and carry on building. It is never a blocker and never a reason to withhold the request. (Example: the JILI MYR nine-box brief stated 2.87 while the stated probabilities give 3.15; Brian confirmed the probabilities as written are what matters.)
 
+## A stated 每張價值 that misses: build the brief's table, report the gap
+
+Each tier or prize table carries a 每張價值. When it does not match the computed EV:
+
+- **Probabilities sum to 100 → the stated value is the typo.** Build the amounts and probabilities exactly as written, say in one line what the EV actually is, and offer the one or two edits that would reach the stated figure. Do not apply them. `YBPHP3TP12211230` MEGA computed 61.85 against a stated 62.7 while MINI and Major matched to the cent; Brian's answer was 「照原文建」.
+- **Probabilities do not sum to 100 → stop and ask.** Now two independent checks disagree and the table itself is in doubt.
+
+Offering the candidate fixes is worth the line: for MEGA, `70 → 75` and `15 → 16% with 100 → 8%` both land exactly on 62.7, which tells Brian at a glance how small the slip was.
+
 ## presentPrizeNum is per type — and RAFFLE enforces it server-side
 
 `insertBonusEvent` rejects a RAFFLE whose `presentPrizeNum` differs from the number of entries in `prizeDistribution.probability`:
@@ -303,7 +312,14 @@ The value count follows the brief, not a fixed 10: `4X*4, 9X*4, 21X*1` is 9 valu
 
 A brief's header reads `<start> ~ <end>(<N>日) <redeem> 結束(+N)`. The redeem date must equal the range end plus the stated offset — `+1` means one day later, 「同日結束」 means the same day. When it does not, one of the two is a typo and the day count usually says which.
 
-`BNGMMKTP12160103` arrived as `2026/12/16 12pm~2027/01/05 12pm(19日) 2027/01/05 12pm結束(+1)`: the range end and the redeem date were the same day despite `(+1)`. Reading it as 12/16–1/04 satisfies both 「19日」 and 「1/05 結束」; reading it as 12/16–1/05 satisfies only the range. Brian chose 12/16–1/04. Three other activities in the same brief were internally consistent, so check each header on its own rather than assuming the batch shares a mistake. RAFFLE has a **fixed board of 8** that the prize list must fit exactly, because the server checks it. RAFFLE_MULTI has a fixed board of 24 but **no check**, so its prize list is free. ROULETTE and TREASURE_PICK have a **variable board built from the prize list**. Never carry the rule from one group to the other — an earlier build dropped to the game count on a Roulette and set `presentPrizeNum` 8 against 9 prizes, which is wrong.
+**The explicitly written 結束 date wins over the `(+N)` label.** Two for two:
+
+| Activity | Header | Conflict | Brian's call |
+|---|---|---|---|
+| `BNGMMKTP12160103` | `12/16~01/05(19日) 01/05結束(+1)` | range end = redeem despite `+1` | 12/16–01/04, redeem 01/05 — kept the written date and 19日, dropped the range end |
+| `YBPHP3TP12211230` | `12/21~12/31(10日) 1/1結束(+0)` | `+0` but redeem written a day later | redeem **1/1** — kept the written date, `(+0)` was the typo |
+
+So: take the written 結束 date, say in one line that the `(+N)` label disagreed, and do not ask. Still check the day count separately — it comes from the range, which these conflicts leave untouched. Check each header on its own; three other activities in the BNG batch were internally consistent. RAFFLE has a **fixed board of 8** that the prize list must fit exactly, because the server checks it. RAFFLE_MULTI has a fixed board of 24 but **no check**, so its prize list is free. ROULETTE and TREASURE_PICK have a **variable board built from the prize list**. Never carry the rule from one group to the other — an earlier build dropped to the game count on a Roulette and set `presentPrizeNum` 8 against 9 prizes, which is wrong.
 
 Dropping a 0% entry never disturbs the probability sum, so re-check that it still totals 100 and move on. Remove the amount from `prizeDisplayOrder` too.
 | GOLDEN_EGG | `3` — neither prize (9) nor game (8) count; likely the egg count | 3 |

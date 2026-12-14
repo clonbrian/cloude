@@ -18,6 +18,8 @@
 | JILI / JDB / ACEWIN / BNG | short numeric string | `"1007"`, `"14100"`, `"259"` |
 | MGGAMING | prefixed alphanumeric slug | `"SMG_boltsOfZeusCoinGrid"`, `"P5_pocketAce"`, `"P6_faFaMahjong"` |
 | PLAYSTAR | dashed catalogue code, fixed width | `"PSS-ON-00174"`, `"PSS-ON-00166"`, `"PSS-ON-00127"` |
+| VERTEXPLAY | underscored serial | `"VP_230001_1"`, `"VP_230036_1"`, `"VP_230043_1"` |
+| COMBO | bare CamelCase slug, no prefix | `"WildBuffalo"`, `"RailroadGold"`, `"AztecsTreasure"` |
 
 The MGGAMING prefixes (`SMG_`, `P5_`, `P6_`) are part of the ID and differ between games within the same activity — they are not a provider-wide constant, so copy each one exactly as the brief gives it. When a brief writes the ID in parentheses after the game name, that parenthesised value is the ID verbatim.
 
@@ -58,6 +60,7 @@ Some providers use a short form in the activity ID/display text but a different,
 | JolliPlay | `JP` | `JOLLIPLAY` — confirmed by Brian |
 | ICF | `ICF` | `ICF` — confirmed by Brian. In-house platform; also the schema name in his SQL (`icf.bonus_ticket`). its game ID is `1`, so `challengeGames` reads `{"ICF":["1"]}`. When Brian says 「遊戲清單就 ICF 就好」 he is naming the game, not asking for the whole platform — ask for the ID rather than filling `[""]` |
 | VERTEXPLAY | `VP` — confirmed by Brian | `VERTEXPLAY` — confirmed in production |
+| COMBO | `CB` | `COMBO` — confirmed by Brian 2026-12-14. Game IDs are bare CamelCase slugs with no provider prefix (`WildBuffalo`, `RailroadGold`, `AztecsTreasure`), so the ID style gives no hint about the API value — asking was the only way |
 
 Values above marked "confirmed in production" were verified against stored `allowPlatform` values in a `findAllRankRecordSetting` response. If a new provider is encountered with a possible mismatch, ask the user to confirm rather than assuming the ID abbreviation equals the API value — and if a query-response HAR is available, read the real value out of it instead of asking.
 

@@ -284,12 +284,14 @@ Confirmed by Brian on 2026-12-14 when both readings were put to him. 「單」 i
 
 A TREASURE_PICK single-tier or GOLDEN_EGG brief gives the per-player daily cap (「每天50張」) and the turnover per ticket, but usually **not** the per-prize stock that `prizeDistribution.prizes` needs. The stored records carry real figures (`5400 / 4500 / 3600`, `2400 / 2000 / 1000`) that are authored separately and are **not** probability-proportional, so they cannot be derived.
 
-Brian's answer when asked (2026-12-14): 「我再補張數給你」. So:
+Brian's answer when asked (2026-12-14): 「我再補張數給你」. So **do not build the activity into a slot at all**:
 
-1. Build every other field.
-2. Write `prizes` with the amount keys and `0` values — a visible, fail-loud placeholder. Never guess a number, and never fill `2147483647`: unlimited is for the instant-pay types only.
-3. Put a warning on the Postman item itself — set `request.description` to `⚠️ prizes 尚未填入張數…` so it is visible in his UI, not only in chat.
-4. Say in the reply which slots are not submittable yet, and patch them when the counts arrive.
+1. Verify everything else so the numbers are ready.
+2. Say in the reply that the activity is waiting on the 張數 and leave it out of the collection.
+3. Record its parameters in `references/pending-builds.md` so no work is lost.
+4. Build it into a slot only once the counts arrive.
+
+⚠️ An earlier version of this rule said to park the activity in a slot with `prizes` zeroed and a `⚠️` warning in `request.description`. **That was wrong and Brian rejected it**: 「那三檔沒給數量的你放在裡面幹嘛, 根本不能設, 你就拿掉, 只放能設的」. A slot is for a request he can fire. Never fill a slot with something that cannot be submitted, and never invent a placeholder value to make it look complete.
 
 ## rankRewardSetting may be daily-only, and is not fixed at 10 values
 
@@ -494,6 +496,16 @@ Brian's workflow, confirmed. One slot per activity to submit, in brief order:
 | four | add `Latest Activity 4`, and so on — four arrived on 2026-12-10 |
 
 **Always clear every slot the brief does not fill**, so no stale request is left sitting there to be fired by accident.
+
+**Only submittable activities get a slot.** Count the activities that are actually ready, not the activities in the brief. One ready activity out of three means one filled slot and the rest cleared.
+
+### Everything goes in THIS collection — never a separate file
+
+Every build goes into the `Latest Activity` slots of `BonusEvent_Admin.postman_collection.json`. There is no other output. Do **not** create a second collection file, whatever the brief says — 「換另一個 JSON」 means the next delivery of this same file, not a new collection.
+
+Brian lost a RACE_WIN build this way on 2026-12-14 and had to come back for it: 「我完全找不到你弄在哪, 以前規則都是弄在 LAST ACTIVITY, 但我在這找不到, 你不要再自己亂改規則」. A separate file imports as a separate collection in his Postman and he does not go looking for it.
+
+If the slots are occupied by work he has not submitted yet, that is not a reason to open a new file — say so and ask which to overwrite.
 
 **Add a slot when the brief needs one** — Brian asks for it in his own shorthand (「你幫我弄在 last 1 跟 2 &3」). Clone an existing slot item, blank every value, name it `Latest Activity N`, and insert it directly after `Latest Activity N-1`. Do not ask first; do not reuse a named template.
 

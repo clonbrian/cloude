@@ -4,10 +4,10 @@
 File: `BonusEvent_Admin.postman_collection.json`
 
 - **Collection variables**: `baseUrl` (default `https://testadmin.creditmps.com`) and `sessionCookie` (placeholder text only, e.g. `PASTE_YOUR_COOKIE_HERE` — never a real session value). Every request URL uses `{{baseUrl}}/admin/xxx`; every request has a `Cookie: {{sessionCookie}}` header. The user manages the real value via Postman's Cookie Manager (NOT the Headers tab — Postman silently strips manually-set `Cookie` headers on send, so real cookie values must go through Cookie Manager, while the collection JSON itself keeps the `{{sessionCookie}}` placeholder for documentation/consistency).
-- **Permanent template items** — one per `presentType`/endpoint, kept forever as reference: Daily Mission (with Challenge), Roulette, Golden Egg, Rebate, Auto Redeem (Single-Tier), Auto Redeem (3-Tier), Instant Challenge, Treasure Pick (Single/Nine-box), Treasure Pick (3-Tier variants), Signup, Raffle, Rank Record - Insert, Race Win - Insert, Query Rank Record Setting. Add a new one only when the user supplies a HAR for a genuinely new type.
+- **Permanent template items** — one per `presentType`/endpoint, kept forever as reference: Daily Mission (with Challenge), Roulette, Golden Egg, Rebate, Auto Redeem (Single-Tier), Auto Redeem (3-Tier), Instant Challenge, Treasure Pick (一般寶箱), Treasure Pick (三級寶箱) — two only; 單寶/多寶 is a `presentPrizeNum` value, not a third template — Signup, Raffle, Rank Record - Insert, Race Win - Insert, Query Rank Record Setting. Add a new one only when the user supplies a HAR for a genuinely new type.
 - `{{baseUrl}}` covers both the test host (`testadmin.creditmps.com`, the collection default) and production (`admin.creditmps.com`). Real submissions often happen on production — that's the user's choice via the collection variable. Never hardcode either host into a request.
 - **Query endpoints are the best validation source.** `findAllRankRecordSetting` (POST, **empty body, no Content-Type header**) returns every stored rank-record setting. When a user shares a HAR that includes a query response, mine it for real-world field distributions before trusting any single template item — see "Validating defaults against production history" below.
-- **`Latest Activity`** — single item, always overwritten (never duplicated) with whichever real activity the user most recently asked for. This is true even when consecutive activities are for different providers/currencies/types — each new ask replaces the previous one entirely.
+- **`Latest Activity`, `Latest Activity 2`, `Latest Activity 3`, …** — the numbered slots holding whatever Brian most recently asked to submit, one slot per activity, added and cleared as each brief needs. See "Numbered slots" below for the full rule. *(This line used to say there was a single slot, always overwritten. That was stale and contradicted the rule below.)*
 - Endpoint `insertBonusEvent` uses **multipart/form-data**. Endpoint `insertRankRecordSetting` uses **application/x-www-form-urlencoded**. Don't mix the two.
 
 ## The 12:00 rule — all API date fields (settled; do not re-ask)
@@ -152,7 +152,7 @@ Every day's mission list includes `"1"` (check-in) plus whichever turnover-tier 
 ## Field ↔ brief cross-checks to always run before finalizing
 - Daily ticket counts × activity days == the "total" number the brief states (e.g. "300張(4.2K張)" for a 14-day activity → 300×14=4200 ✓)
 - Number of games in `requiredGames`/`challengeGames` == number of games listed in the brief
-- `presentPrizeNum` matches the type-specific convention (see activity-codes.md) unless the brief explicitly overrides it
+- `presentPrizeNum` matches the type-specific convention — see "presentPrizeNum — the board size, not the prize count" below — unless the brief explicitly overrides it
 - Activity day count recomputed independently, not just copied from the user's bracketed note
 
 ---
@@ -233,9 +233,11 @@ Also check each `tipText` line against its tier: the stated win threshold must e
 - Tier count in `rewardSetting` == tier count in the brief == line count in `tipText`.
 - The brief's cost note (`c: 26W` style) maps to **no API field**. Compute Σ(`name` × `quotas`) and compare; if it disagrees with the stated cost, flag it rather than adjusting any field to force a match.
 
-## probability and prizes are INDEPENDENT — never cross-check them
+## probability and prizes are INDEPENDENT — a mismatch is never an error
 
 `probability` sets the draw odds; `prizes` sets each amount's stock cap. They are separate controls and **do not have to be proportional to each other.** Two amounts with the same stock but different odds (e.g. both `150張`, one at 20% and one at 15%) is perfectly valid — the higher-odds one simply exhausts its stock sooner. An earlier pass through this skill wrongly called that a contradiction; it is not.
+
+**This bars treating a ratio mismatch as a finding, not looking at the ratio at all.** The `×ratio` smell test under "Checking the 張數 lines Brian sends back" is allowed and useful: it points at which row to re-read when a brief's own arithmetic already disagrees with itself. What is barred is reporting "these two don't match the probabilities" as a problem, or adjusting a stock figure to make them match. The ratio never settles anything on its own — the brief's stated total does.
 
 The only hard requirement is that `probability` values sum to **100**.
 
@@ -250,44 +252,53 @@ Each tier or prize table carries a 每張價值. When it does not match the comp
 
 Offering the candidate fixes is worth the line: for MEGA, `70 → 75` and `15 → 16% with 100 → 8%` both land exactly on 62.7, which tells Brian at a glance how small the slip was.
 
-## presentPrizeNum is per type — and RAFFLE enforces it server-side
+## presentPrizeNum — the board size, not the prize count
 
-`insertBonusEvent` rejects a RAFFLE whose `presentPrizeNum` differs from the number of entries in `prizeDistribution.probability`:
+This field is how many things the player sees to pick from. For most types it is a **fixed number set by the activity's name**, and only two types read it off the prize list.
+
+| presentType | Brief wording | presentPrizeNum | Fixed? |
+|---|---|---|---|
+| TREASURE_PICK | 單寶箱 / 三級單寶箱 | **1** | fixed — one box |
+| TREASURE_PICK | 多寶箱 / 三級多寶箱 | **9** | fixed — nine boxes |
+| RAFFLE | 戳戳樂 | **8** | fixed, and the server **enforces** `presentPrizeNum == prize count`, so the prize list must hold exactly 8 |
+| RAFFLE_MULTI | 多重戳戳樂 | **24** | fixed, no server check, prize list free (production record: 9 prizes / 24) |
+| ROULETTE | 輪盤 | **prize count** | variable — a wheel's segments *are* its prizes |
+| GOLDEN_EGG | 金銀銅蛋 | **3** | fixed — the three eggs, independent of the prize count |
+| DAILY_MISSION, SIGNUP | — | `1` | — |
+| AUTO_REDEEM, REBATE, INSTANT_CHALLENGE | — | `0` | no ticket board at all |
+
+The server rejects a RAFFLE whose number disagrees with its prize list:
 
 ```
 {"error": "RAFFLE: Present Prize Num should be equal to Prize Distribution count:9"}
 ```
 
-So for RAFFLE it is **the prize count, not the game count**. An earlier build set it to the game count and was rejected.
+No other type is known to check, so a wrong number elsewhere ships silently — which is exactly what happened below.
 
-| presentType | presentPrizeNum | Template evidence |
+### 單/多 and 單層/三級 are two independent axes
+
+For the treasure-pick family, read the activity name twice:
+
+| | 單寶 (1 box) | 多寶 (9 boxes) |
 |---|---|---|
-| RAFFLE | **8** — the poke-hole count, and the server **enforces** `presentPrizeNum == prize count`, so `prizeDistribution` must hold exactly 8 prizes | 8 prizes / 8 |
-| RAFFLE_MULTI | **24** — fixed board size, **independent of the prize count**. No server check | 9 prizes / 24 — production record `YBPHPRM08180827` |
-| TREASURE_PICK single-tier | **prize count** | 9 prizes / 6 games / 9 |
-| GOLDEN_EGG | **3** — the gold/silver/bronze eggs, **independent of the prize count** | 9 prizes / 8 games / 3 |
-| ROULETTE | **prize count** — a wheel's segments *are* its prizes, so 9 prizes means 9 segments | 8 / 8 / 8 |
+| **單層** (type code `TP`, flat `prizeDistribution`) | 單寶箱 → `presentPrizeNum: 1` | 多寶箱 → `9` |
+| **三級** (type code `3TP`, `mini`/`major`/`mega`) | 三級單寶箱 → `1` | 三級多寶箱 → `9` |
+
+The tier word decides the **type code and the `prizeDistribution` shape**. The 單/多 word decides **`presentPrizeNum` only**. Neither has anything to do with how many prizes are in the table.
+
+⚠️ **This was got wrong and shipped.** On 2026-12-14 the question put to Brian offered `1` against `9(跟獎項數一樣)` — which wrongly treated "9" and "the prize count" as the same answer. He picked the second, so `BNGMMKTP12160103` went out with `9` (right number, wrong reason) and `KMVNDTP12210109` with `8` — a value that is on no list. Both briefs said 「單寶箱」, so both should have been `1`. Brian confirmed the rule on 2026-12-21 and said **not** to reissue the JSON: 「不用補json, 都已經開了」.
+
+⚠️ **Never infer this field from a template whose board size and prize count happen to match.** The stored `YBPHPTP07160724` is a 多寶箱 with 9 prizes and `presentPrizeNum: 9`; Raffle and Roulette are both 8/8. Each fits "fixed board" and "prize count" equally well, which is how the ambiguity survived for weeks. Take the number from the activity's name, and treat a matching template as no evidence at all.
 
 ### Zero-probability prizes: keep or drop depends on the type
 Briefs routinely list a headline amount at `0張 / 0%` (e.g. `金額：100 0張 0%`). Whether it belongs in `prizeDistribution` is type-specific:
 
 - **RAFFLE — drop it.** The server checks `presentPrizeNum` against the prize count and the hole count is 8, so a 9th zero-probability entry breaks the activity. The stored Raffle template has no zero entries at all.
 - **RAFFLE_MULTI — keep it.** Despite being a fixed 24-hole board, it carries no server check and its production record keeps `777` at 0% inside 9 prizes. Do **not** carry RAFFLE's drop rule across: an earlier version of this file grouped the two together and was wrong.
-- **TREASURE_PICK single-tier — keep it.** Its template carries `777` at 0% inside the 9 prizes and `presentPrizeNum` counts it.
+- **TREASURE_PICK — keep it.** The board size is fixed by the name, so the prize list is free and a 0% headline amount sits in it like any other.
 - **ROULETTE — keep it.** The wheel segments are the prizes, so a 0% headline amount is a visible segment nobody lands on. 9 prizes means 9 segments.
 
-The distinction is what the number counts.
-
-### 「單寶箱」 still means prize count, not 1
-
-Brian writes both 「三級單寶」 and 「單寶箱」, and they do not resolve the same way:
-
-| Brief wording | Type | presentPrizeNum |
-|---|---|---|
-| 三級單寶 / 三級寶箱 | TREASURE_PICK 3-tier | `1` — one box per tier |
-| 單寶箱 | TREASURE_PICK single-tier | **the prize count** (9 for `BNGMMKTP12160103`, 8 for `KMVNDTP12210109`) |
-
-Confirmed by Brian on 2026-12-14 when both readings were put to him. 「單」 in the single-tier name is not a box count — do not carry the 3-tier's `1` across.
+Dropping a 0% entry (RAFFLE only) never disturbs the probability sum, so re-check that it still totals 100, and remove the amount from `prizeDisplayOrder` too.
 
 ## Checking the 張數 lines Brian sends back
 
@@ -334,14 +345,7 @@ A brief's header reads `<start> ~ <end>(<N>日) <redeem> 結束(+N)`. The redeem
 | `BNGMMKTP12160103` | `12/16~01/05(19日) 01/05結束(+1)` | range end = redeem despite `+1` | 12/16–01/04, redeem 01/05 — kept the written date and 19日, dropped the range end |
 | `YBPHP3TP12211230` | `12/21~12/31(10日) 1/1結束(+0)` | `+0` but redeem written a day later | redeem **1/1** — kept the written date, `(+0)` was the typo |
 
-So: take the written 結束 date, say in one line that the `(+N)` label disagreed, and do not ask. Still check the day count separately — it comes from the range, which these conflicts leave untouched. Check each header on its own; three other activities in the BNG batch were internally consistent. RAFFLE has a **fixed board of 8** that the prize list must fit exactly, because the server checks it. RAFFLE_MULTI has a fixed board of 24 but **no check**, so its prize list is free. ROULETTE and TREASURE_PICK have a **variable board built from the prize list**. Never carry the rule from one group to the other — an earlier build dropped to the game count on a Roulette and set `presentPrizeNum` 8 against 9 prizes, which is wrong.
-
-Dropping a 0% entry never disturbs the probability sum, so re-check that it still totals 100 and move on. Remove the amount from `prizeDisplayOrder` too.
-| GOLDEN_EGG | `3` — neither prize (9) nor game (8) count; likely the egg count | 3 |
-| AUTO_REDEEM, REBATE, INSTANT_CHALLENGE | `0` | — |
-| DAILY_MISSION, TREASURE_PICK 3-tier, SIGNUP | `1` | — |
-
-⚠️ **Never infer this field from a template whose prize count and game count happen to be equal.** Raffle and Roulette both have 8/8/8 and are useless as evidence on their own. Cross-check against a template where the two differ — Treasure Pick single-tier (9 prizes vs 6 games) is the one that settles it.
+So: take the written 結束 date, say in one line that the `(+N)` label disagreed, and do not ask. Still check the day count separately — it comes from the range, which these conflicts leave untouched. Check each header on its own; three other activities in the BNG batch were internally consistent.
 
 ## Container reset: restore from Brian's GitHub repo, not from the last output
 
@@ -598,7 +602,7 @@ Brian: 「就只有三級寶箱 & 一般寶箱」。Everything else is a flag on
 
 | Variant | What it actually is |
 |---|---|
-| 單寶箱 / 九寶箱 | 一般寶箱 with `presentPrizeNum` 1 or 9 — same type, different number |
+| 單寶箱 / 多寶箱 | `presentPrizeNum` 1 or 9 — same type, different board size. Applies to the 三級 type too: 三級單寶箱 is `1`, 三級多寶箱 is `9` |
 | 即時發放 / Instant Pay | `isInstantPay: true` on either type |
 | 帶勛章 | `isAllowRankReward: true` + `rankRewardSetting` |
 

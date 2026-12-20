@@ -18,7 +18,7 @@ Per `html-rules.md`, numbers stay in Arabic numerals in every language (write `1
 
 Standard industry terms. **The Burmese column varies by activity type — check the approved copy for your type before using this table**:
 
-| English | Burmese — Instant Challenge | Burmese — Auto Redeem 3-tier | Vietnamese (VND) | Bengali (BDT) | Malay (MYR) |
+| English | Burmese — Instant Challenge | Burmese — Auto Redeem 3-tier | Vietnamese (VND) | Bengali (BDT) | ~~Malay (MYR)~~ — superseded, MYR is Burmese |
 |---|---|---|---|---|---|
 | turnover / 流水 | လောင်းကြေးပမာဏ | လောင်းကြေးပမာဏ | doanh thu cược | ডোনা টার্নওভার | pertaruhan |
 | bonus / prize money | ဘောနပ်စ် | **ဆုကြေး** | tiền thưởng | পুরস্কার | bonus |
@@ -69,7 +69,7 @@ For a count above 10, write the Bengali numeral plus `টি` (e.g. 12 → `১�
 ⚠️ MYR moved to Burmese + English bilingual (see `html-rules.md`). This block is kept only in case a genuinely Malay market appears later. Do not use it for MYR.
 
 #### (archived) Malay terms
-Brian confirmed MYR bodies are Malay and that no reference copy exists, so translate from the English skeleton with gambling terminology. Terms used on the JILI MYR nine-box build — reuse them for consistency:
+*(Historical, no longer in force.)* Brian originally confirmed MYR bodies were Malay and that no reference copy existed, so this block was translated from the English skeleton with gambling terminology. Terms used on the JILI MYR nine-box build — reuse them for consistency:
 
 | English | Malay |
 |---|---|

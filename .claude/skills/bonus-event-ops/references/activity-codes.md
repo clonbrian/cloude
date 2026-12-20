@@ -127,6 +127,8 @@ Reporting it is the same banner fussing Brian has already stopped twice. Three s
 |---|---|
 | TREASURE_PICK (single-tier / 單層寶箱) | TP |
 | TREASURE_PICK (3-tier / 三層寶箱) | 3TP |
+<!-- 單層寶箱 ≠ 單寶箱. 單層/三級 is the tier count and picks the code above;
+     單寶/多寶 is the box count and only sets presentPrizeNum (api-rules.md). -->
 | ROULETTE | RL |
 | RAFFLE (戳戳樂) | RF |
 | RAFFLE_MULTI (多重戳戳樂) | RM |
@@ -157,17 +159,10 @@ The number in a label like "LH2" or "RACE2" is the `displayOrder` API field valu
 A `c:` line is Brian's internal cost/budget estimate. It maps to **no API field in any activity type** — don't hunt for one and don't bend a real field to fit it. Compute the actual maximum payout from the prize table and compare: for RACE_WIN that's Σ(prize × quotas). If the two disagree, say so with both numbers and let Brian decide. Observed case: a brief said `c: 26W` while the prize table summed to 21W, and the computed figure was the correct one — the brief's note was a typo. So compute it every time and raise the mismatch; don't assume the brief's estimate is authoritative, and equally don't adjust any field to make the numbers agree.
 
 ## presentPrizeNum conventions by type
-| Type | presentPrizeNum |
-|---|---|
-| TREASURE_PICK single-tier / 單寶箱 | 1 |
-| TREASURE_PICK nine-box / 九寶箱 | 9 |
-| RAFFLE (戳戳樂) | 8 |
-| RAFFLE_MULTI (多重戳戳樂) | 24 |
-| AUTO_REDEEM (single or 3-tier) | 0 |
-| REBATE | 0 |
-| INSTANT_CHALLENGE | 0 |
-| DAILY_MISSION | 1 |
-| ROULETTE | = number of bonus games in the game list |
+
+**Moved.** The single source of truth is "presentPrizeNum — the board size, not the prize count" in `references/api-rules.md`. Do not keep a second copy here.
+
+A duplicate table used to live at this spot and drifted: it still said ROULETTE was the **game** count, long after Brian corrected that to the prize count (「輪盤是輪盤阿.. 又不是抽抽樂」), and it was the only place recording that 單寶箱 is `1` while a separate section elsewhere claimed the prize count. Two tables disagreeing is how `KMVNDTP12210109` shipped with `8`.
 
 ## isInstantPay logic
 Set `true` whenever the activity type is a "三級/三層" (3-tier) variant — 3AR (三級自爆), 3TP (三層寶箱), or any other 3-tier variant — regardless of whether it's structurally an "auto redeem" or a "treasure pick." This is what unlocks the `mini`/`major`/`mega` three-level `prizeDistribution` structure. Single-tier variants of the same base type are `false`.

@@ -273,7 +273,7 @@ RM 500,000                       <- grandPrize
 
 Treat all three lines as given data. **Cross-check the date range** against the computed `startDate`/`endDate` and the market's clearing time — it is the one part that can be stale (a copied-forward brief). Report a mismatch in one line; a match needs no comment.
 
-## Announcement title — always 3 languages
+## Announcement title — 3 languages when there is one at all
 For every activity, produce three title variants:
 1. **EN** — as given by the user, or a reasonable inference from the activity name if not given (flag that it's an inference)
 2. **Simplified Chinese**
